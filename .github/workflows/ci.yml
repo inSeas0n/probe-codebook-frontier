@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Install uv and ty
+        uses: astral-sh/setup-uv@v4
+      - name: Install ty CLI
+        run: |
+          uv tool install ty
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+      - name: Sync Python 3.14 environment
+        run: uv sync --python 3.14
+      - name: Run full zero-trust CPU verification suite
+        env:
+          CUDA_VISIBLE_DEVICES: "-1"
+          OMP_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: uv run --no-sync python scripts/verify_all.py --skip-pdf

@@ -1,0 +1,13 @@
+name = "p70_codebook"
+version = "1.0.0"
+defaultTargets = ["P70Core", "P70LevenshteinBounds", "certs"]
+
+[[lean_lib]]
+name = "P70Core"
+
+[[lean_lib]]
+name = "P70LevenshteinBounds"
+
+[[lean_lib]]
+name = "certs"
+globs = ["certs.+"]

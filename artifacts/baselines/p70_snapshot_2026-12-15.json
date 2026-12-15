@@ -1,0 +1,510 @@
+{
+  "problem": "P70",
+  "slug": "probe-codebook",
+  "snapshot_date_utc": "2026-12-15T20:08:12Z",
+  "pinned_date": "2026-12-15",
+  "source_urls": [
+    "https://minmaxarena.com/en/problems/probe-codebook",
+    "https://minmaxarena.com/api/instances/p70-n*-v1"
+  ],
+  "instance_count": 9,
+  "instances": [
+    {
+      "instanceId": "p70-n9-v1",
+      "n": 9,
+      "transmitters": 5,
+      "num_events": 210,
+      "status": "proven_optimal",
+      "knownBest": {
+        "display": "10 · 2 · 846",
+        "kind": "proven",
+        "source": "最优值由计算机辅助穷举证明确定（极值竞技场，2026）",
+        "sourceEn": "optimum settled by computer-assisted exhaustive search (MinMax Arena, 2026)",
+        "url": "https://minmaxarena.com/proofs/probe-codebook-n9"
+      },
+      "live_record": {
+        "M": 10,
+        "C": 2,
+        "E": 846,
+        "display": "10 · 2 · 846",
+        "holder": "MinMax Arena",
+        "source": "MinMax Arena offline search"
+      },
+      "baseline_answer": {
+        "sequences": [
+          "000212332",
+          "020030132",
+          "022010310",
+          "002232110",
+          "010101210"
+        ],
+        "canonical_sequences": [
+          "000200220",
+          "001113030",
+          "001311012",
+          "003133032",
+          "003331010"
+        ],
+        "M": 10,
+        "C": 2,
+        "E": 846
+      },
+      "analytics": {
+        "M_over_N": 1.111111,
+        "parseval_energy_floor": 814,
+        "live_energy_gap_above_floor": 32,
+        "levenshtein_m": 8,
+        "levenshtein_exact_num": 73224491584,
+        "levenshtein_exact_den": 15631266144,
+        "levenshtein_float": 4.684489,
+        "levenshtein_s2s_floor": 5,
+        "next_s2s_peaks_below_live": [
+          9,
+          8,
+          5
+        ],
+        "smem_table_bytes_int16": 840
+      }
+    },
+    {
+      "instanceId": "p70-n13-v1",
+      "n": 13,
+      "transmitters": 5,
+      "num_events": 310,
+      "status": "settled",
+      "knownBest": null,
+      "live_record": {
+        "M": 16,
+        "C": 1,
+        "E": 1734,
+        "display": "16 · 1 · 1734",
+        "holder": "My-Nlll",
+        "source": "AI · OpenAI: GPT-5.6 Sol"
+      },
+      "baseline_answer": {
+        "sequences": [
+          "0000000000000",
+          "0000000000000",
+          "0000000000000",
+          "0000000000000",
+          "0000000000000"
+        ],
+        "canonical_sequences": [
+          "0000000000000",
+          "0000000000000",
+          "0000000000000",
+          "0000000000000",
+          "0000000000000"
+        ],
+        "M": 169,
+        "C": 10,
+        "E": 17940
+      },
+      "analytics": {
+        "M_over_N": 1.230769,
+        "parseval_energy_floor": 1696,
+        "live_energy_gap_above_floor": 38,
+        "levenshtein_m": 12,
+        "levenshtein_exact_num": 222426121696,
+        "levenshtein_exact_den": 33262569784,
+        "levenshtein_float": 6.686979,
+        "levenshtein_s2s_floor": 8,
+        "next_s2s_peaks_below_live": [
+          13,
+          10,
+          9,
+          8
+        ],
+        "smem_table_bytes_int16": 1240
+      }
+    },
+    {
+      "instanceId": "p70-n17-v1",
+      "n": 17,
+      "transmitters": 5,
+      "num_events": 410,
+      "status": "open",
+      "knownBest": null,
+      "live_record": {
+        "M": 20,
+        "C": 4,
+        "E": 3102,
+        "display": "20 · 4 · 3102",
+        "holder": "CCHES",
+        "source": "AI · Google: Gemini 4 Neon"
+      },
+      "baseline_answer": {
+        "sequences": [
+          "00000000000000000",
+          "00000000000000000",
+          "00000000000000000",
+          "00000000000000000",
+          "00000000000000000"
+        ],
+        "canonical_sequences": [
+          "00000000000000000",
+          "00000000000000000",
+          "00000000000000000",
+          "00000000000000000",
+          "00000000000000000"
+        ],
+        "M": 289,
+        "C": 10,
+        "E": 40290
+      },
+      "analytics": {
+        "M_over_N": 1.176471,
+        "parseval_energy_floor": 2898,
+        "live_energy_gap_above_floor": 204,
+        "levenshtein_m": 16,
+        "levenshtein_exact_num": 498885721360,
+        "levenshtein_exact_den": 57377188070,
+        "levenshtein_float": 8.694844,
+        "levenshtein_s2s_floor": 9,
+        "next_s2s_peaks_below_live": [
+          18,
+          17,
+          16,
+          13,
+          10,
+          9
+        ],
+        "smem_table_bytes_int16": 1640
+      }
+    },
+    {
+      "instanceId": "p70-n21-v1",
+      "n": 21,
+      "transmitters": 5,
+      "num_events": 510,
+      "status": "open",
+      "knownBest": null,
+      "live_record": {
+        "M": 26,
+        "C": 8,
+        "E": 4694,
+        "display": "26 · 8 · 4694",
+        "holder": "CCHES",
+        "source": "AI · DeepSeek: DeepSeek V4.1 Flash"
+      },
+      "baseline_answer": {
+        "sequences": [
+          "000000000000000000000",
+          "000000000000000000000",
+          "000000000000000000000",
+          "000000000000000000000",
+          "000000000000000000000"
+        ],
+        "canonical_sequences": [
+          "000000000000000000000",
+          "000000000000000000000",
+          "000000000000000000000",
+          "000000000000000000000",
+          "000000000000000000000"
+        ],
+        "M": 441,
+        "C": 10,
+        "E": 76160
+      },
+      "analytics": {
+        "M_over_N": 1.238095,
+        "parseval_energy_floor": 4420,
+        "live_energy_gap_above_floor": 274,
+        "levenshtein_m": 20,
+        "levenshtein_exact_num": 941820898984,
+        "levenshtein_exact_den": 87981180784,
+        "levenshtein_float": 10.704799,
+        "levenshtein_s2s_floor": 13,
+        "next_s2s_peaks_below_live": [
+          25,
+          20,
+          18,
+          17,
+          16,
+          13
+        ],
+        "smem_table_bytes_int16": 2040
+      }
+    },
+    {
+      "instanceId": "p70-n25-v1",
+      "n": 25,
+      "transmitters": 5,
+      "num_events": 610,
+      "status": "open",
+      "knownBest": null,
+      "live_record": {
+        "M": 34,
+        "C": 11,
+        "E": 6604,
+        "display": "34 · 11 · 6604",
+        "holder": "CCHES",
+        "source": "AI · DeepSeek: DeepSeek V4.1 Flash"
+      },
+      "baseline_answer": {
+        "sequences": [
+          "0000000000000000000000000",
+          "0000000000000000000000000",
+          "0000000000000000000000000",
+          "0000000000000000000000000",
+          "0000000000000000000000000"
+        ],
+        "canonical_sequences": [
+          "0000000000000000000000000",
+          "0000000000000000000000000",
+          "0000000000000000000000000",
+          "0000000000000000000000000",
+          "0000000000000000000000000"
+        ],
+        "M": 625,
+        "C": 10,
+        "E": 128750
+      },
+      "analytics": {
+        "M_over_N": 1.36,
+        "parseval_energy_floor": 6262,
+        "live_energy_gap_above_floor": 342,
+        "levenshtein_m": 24,
+        "levenshtein_exact_num": 1590313775160,
+        "levenshtein_exact_den": 125065992880,
+        "levenshtein_float": 12.715797,
+        "levenshtein_s2s_floor": 13,
+        "next_s2s_peaks_below_live": [
+          32,
+          29,
+          26,
+          25,
+          20,
+          18,
+          17,
+          16
+        ],
+        "smem_table_bytes_int16": 2440
+      }
+    },
+    {
+      "instanceId": "p70-n29-v1",
+      "n": 29,
+      "transmitters": 5,
+      "num_events": 710,
+      "status": "open",
+      "knownBest": null,
+      "live_record": {
+        "M": 40,
+        "C": 8,
+        "E": 9010,
+        "display": "40 · 8 · 9010",
+        "holder": "CCHES",
+        "source": "AI · DeepSeek: DeepSeek V4.1 Flash"
+      },
+      "baseline_answer": {
+        "sequences": [
+          "00000000000000000000000000000",
+          "00000000000000000000000000000",
+          "00000000000000000000000000000",
+          "00000000000000000000000000000",
+          "00000000000000000000000000000"
+        ],
+        "canonical_sequences": [
+          "00000000000000000000000000000",
+          "00000000000000000000000000000",
+          "00000000000000000000000000000",
+          "00000000000000000000000000000",
+          "00000000000000000000000000000"
+        ],
+        "M": 841,
+        "C": 10,
+        "E": 201260
+      },
+      "analytics": {
+        "M_over_N": 1.37931,
+        "parseval_energy_floor": 8424,
+        "live_energy_gap_above_floor": 586,
+        "levenshtein_m": 28,
+        "levenshtein_exact_num": 2483633400536,
+        "levenshtein_exact_den": 168640572216,
+        "levenshtein_float": 14.727378,
+        "levenshtein_s2s_floor": 16,
+        "next_s2s_peaks_below_live": [
+          37,
+          36,
+          34,
+          32,
+          29,
+          26,
+          25,
+          20
+        ],
+        "smem_table_bytes_int16": 2840
+      }
+    },
+    {
+      "instanceId": "p70-n33-v1",
+      "n": 33,
+      "transmitters": 5,
+      "num_events": 810,
+      "status": "open",
+      "knownBest": null,
+      "live_record": {
+        "M": 49,
+        "C": 1,
+        "E": 11476,
+        "display": "49 · 1 · 11476",
+        "holder": "CCHES",
+        "source": "AI · DeepSeek: DeepSeek V4.1 Flash"
+      },
+      "baseline_answer": {
+        "sequences": [
+          "000000000000000000000000000000000",
+          "000000000000000000000000000000000",
+          "000000000000000000000000000000000",
+          "000000000000000000000000000000000",
+          "000000000000000000000000000000000"
+        ],
+        "canonical_sequences": [
+          "000000000000000000000000000000000",
+          "000000000000000000000000000000000",
+          "000000000000000000000000000000000",
+          "000000000000000000000000000000000",
+          "000000000000000000000000000000000"
+        ],
+        "M": 1089,
+        "C": 10,
+        "E": 296890
+      },
+      "analytics": {
+        "M_over_N": 1.484848,
+        "parseval_energy_floor": 10906,
+        "live_energy_gap_above_floor": 570,
+        "levenshtein_m": 32,
+        "levenshtein_exact_num": 3660801380776,
+        "levenshtein_exact_den": 218694645694,
+        "levenshtein_float": 16.739328,
+        "levenshtein_s2s_floor": 17,
+        "next_s2s_peaks_below_live": [
+          45,
+          41,
+          40,
+          37,
+          36,
+          34,
+          32,
+          29
+        ],
+        "smem_table_bytes_int16": 3240
+      }
+    },
+    {
+      "instanceId": "p70-n37-v1",
+      "n": 37,
+      "transmitters": 5,
+      "num_events": 910,
+      "status": "open",
+      "knownBest": null,
+      "live_record": {
+        "M": 52,
+        "C": 10,
+        "E": 14406,
+        "display": "52 · 10 · 14406",
+        "holder": "CCHES",
+        "source": "AI · DeepSeek: DeepSeek V4.1 Flash"
+      },
+      "baseline_answer": {
+        "sequences": [
+          "0000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000"
+        ],
+        "canonical_sequences": [
+          "0000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000"
+        ],
+        "M": 1369,
+        "C": 10,
+        "E": 418840
+      },
+      "analytics": {
+        "M_over_N": 1.405405,
+        "parseval_energy_floor": 13708,
+        "live_energy_gap_above_floor": 698,
+        "levenshtein_m": 36,
+        "levenshtein_exact_num": 5161069100676,
+        "levenshtein_exact_den": 275234620404,
+        "levenshtein_float": 18.751526,
+        "levenshtein_s2s_floor": 20,
+        "next_s2s_peaks_below_live": [
+          50,
+          49,
+          45,
+          41,
+          40,
+          37,
+          36,
+          34
+        ],
+        "smem_table_bytes_int16": 3640
+      }
+    },
+    {
+      "instanceId": "p70-n73-v1",
+      "n": 73,
+      "transmitters": 5,
+      "num_events": 1810,
+      "status": "open",
+      "knownBest": null,
+      "live_record": {
+        "M": 101,
+        "C": 12,
+        "E": 56584,
+        "display": "101 · 12 · 56584",
+        "holder": "CCHES",
+        "source": "AI · Google: Gemini 4 Neon"
+      },
+      "baseline_answer": {
+        "sequences": [
+          "0000000000000000000000000000000000000000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "canonical_sequences": [
+          "0000000000000000000000000000000000000000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "M": 5329,
+        "C": 10,
+        "E": 3228790
+      },
+      "analytics": {
+        "M_over_N": 1.383562,
+        "parseval_energy_floor": 53326,
+        "live_energy_gap_above_floor": 3258,
+        "levenshtein_m": 71,
+        "levenshtein_exact_num": 38583066414062,
+        "levenshtein_exact_den": 1046548655138,
+        "levenshtein_float": 36.866959,
+        "levenshtein_s2s_floor": 37,
+        "next_s2s_peaks_below_live": [
+          100,
+          98,
+          97,
+          90,
+          89,
+          85,
+          82,
+          81
+        ],
+        "smem_table_bytes_int16": 7240
+      }
+    }
+  ]
+}

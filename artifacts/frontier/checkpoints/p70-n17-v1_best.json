@@ -1,0 +1,32 @@
+{
+  "slug": "p70-n17-v1",
+  "K": 5,
+  "N": 17,
+  "triple": [
+    20,
+    15,
+    3044
+  ],
+  "display": "20 \u00b7 15 \u00b7 3044",
+  "baseline_triple": [
+    20,
+    4,
+    3102
+  ],
+  "strictly_beats_baseline": false,
+  "delta_M": 0,
+  "delta_C": 11,
+  "delta_E": -58,
+  "energy_floor": 2898,
+  "energy_gap": 146,
+  "levenshtein_s2s_floor": 9,
+  "rounds": 1014,
+  "elapsed_sec": 55.026,
+  "sequences": [
+    "00013231220200232",
+    "00331000201223013",
+    "02111210111022322",
+    "02131220020200003",
+    "02332101132202021"
+  ]
+}

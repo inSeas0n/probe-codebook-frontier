@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "p70_codebook",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

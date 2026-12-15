@@ -1,0 +1,46 @@
+{
+  "schema": "p70-minmax-arena-dry-run-packet-v1",
+  "dry_run_only": true,
+  "external_submission_executed": false,
+  "target_endpoint": "https://minmaxarena.com/api/submissions",
+  "instance_slug": "p70-n33-v1",
+  "problem_slug": "probe-codebook",
+  "problem_code": "P70",
+  "K": 5,
+  "N": 33,
+  "eligible_for_live_submission": false,
+  "strictly_beats_live_2026_12_15": false,
+  "verified_score": {
+    "M": 49,
+    "C": 2,
+    "E": 11648,
+    "display": "49 \u00b7 2 \u00b7 11648",
+    "energy_floor": 10906,
+    "energy_gap": 742,
+    "event_count": 810
+  },
+  "pinned_live_baseline_2026_12_15": {
+    "M": 49,
+    "C": 1,
+    "E": 11476,
+    "display": "49 \u00b7 1 \u00b7 11476",
+    "delta_M": 0,
+    "delta_C": 1,
+    "delta_E": 172
+  },
+  "lean_certificate": "lean/certs/Cert_P70_N33.lean",
+  "answer_sha256": "b7eac83e96bb730a0d26c28158011aabab55c7434f2e15baa0c418d9c5ff79bb",
+  "submission_body": {
+    "instanceSlug": "p70-n33-v1",
+    "answer": {
+      "sequences": [
+        "000112112013303200310311101123031",
+        "002120212012011113101102031001212",
+        "010233111123121322130210322001300",
+        "020112220003012231302103023110033",
+        "020322111132330210001203003330211"
+      ]
+    },
+    "notes": "Exact integer BigInt & pure Init-only Lean 4.36.0 certified K=5, N=33 QPSK probe codebook (49 \u00b7 2 \u00b7 11648; Parseval gap +742 above E_floor=10906) discovered via Stage A algebraic/FFT warm-starts + zero-header sm_89 CUDA single-warp 4-state Gibbs Parallel Tempering (flat-barrier S2S continuation, row-0 canonicalized via Theorem T4c)."
+  }
+}

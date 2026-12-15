@@ -1,0 +1,68 @@
+{
+  "schema": "p70-cuda-exactness-oracle-v1",
+  "timestamp_utc": "2026-12-15T22:10:26.310692+00:00",
+  "device_name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "static_wall_audit": {
+    "cu_path": "C:\\Antigravity\\probe-codebook-frontier\\cuda\\p70_smem_sm89.cu",
+    "include_count": 0,
+    "float_token_count": 0,
+    "zero_include_ok": true,
+    "zero_float_ok": true
+  },
+  "total_moves": 10000,
+  "total_mismatches": 0,
+  "passed": true,
+  "cases": [
+    {
+      "K": 5,
+      "N": 9,
+      "moves": 5000,
+      "mismatches": 0,
+      "smem_tabu_bytes": 5712,
+      "smem_pt_sa_bytes": 8160,
+      "smem_gibbs_pt_bytes": 2976,
+      "gpu_elapsed_sec": 0.0111,
+      "bigint_verify_sec": 0.524,
+      "final_triple": [
+        25,
+        2,
+        932
+      ],
+      "first_mismatch": null
+    },
+    {
+      "K": 5,
+      "N": 33,
+      "moves": 3000,
+      "mismatches": 0,
+      "smem_tabu_bytes": 8816,
+      "smem_pt_sa_bytes": 10768,
+      "smem_gibbs_pt_bytes": 5584,
+      "gpu_elapsed_sec": 0.0125,
+      "bigint_verify_sec": 2.946,
+      "final_triple": [
+        185,
+        1,
+        14794
+      ],
+      "first_mismatch": null
+    },
+    {
+      "K": 5,
+      "N": 73,
+      "moves": 2000,
+      "mismatches": 0,
+      "smem_tabu_bytes": 13968,
+      "smem_pt_sa_bytes": 15136,
+      "smem_gibbs_pt_bytes": 9952,
+      "gpu_elapsed_sec": 0.0145,
+      "bigint_verify_sec": 9.389,
+      "final_triple": [
+        490,
+        1,
+        72914
+      ],
+      "first_mismatch": null
+    }
+  ]
+}

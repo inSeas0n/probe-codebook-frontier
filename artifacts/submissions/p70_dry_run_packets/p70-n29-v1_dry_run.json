@@ -1,0 +1,46 @@
+{
+  "schema": "p70-minmax-arena-dry-run-packet-v1",
+  "dry_run_only": true,
+  "external_submission_executed": false,
+  "target_endpoint": "https://minmaxarena.com/api/submissions",
+  "instance_slug": "p70-n29-v1",
+  "problem_slug": "probe-codebook",
+  "problem_code": "P70",
+  "K": 5,
+  "N": 29,
+  "eligible_for_live_submission": true,
+  "strictly_beats_live_2026_12_15": true,
+  "verified_score": {
+    "M": 40,
+    "C": 5,
+    "E": 9070,
+    "display": "40 \u00b7 5 \u00b7 9070",
+    "energy_floor": 8424,
+    "energy_gap": 646,
+    "event_count": 710
+  },
+  "pinned_live_baseline_2026_12_15": {
+    "M": 40,
+    "C": 8,
+    "E": 9010,
+    "display": "40 \u00b7 8 \u00b7 9010",
+    "delta_M": 0,
+    "delta_C": -3,
+    "delta_E": 60
+  },
+  "lean_certificate": "lean/certs/Cert_P70_N29.lean",
+  "answer_sha256": "400323663ec5c7acaf627c69fff69b2060ba7d58922e27c8207dc86c9b9a81bd",
+  "submission_body": {
+    "instanceSlug": "p70-n29-v1",
+    "answer": {
+      "sequences": [
+        "00010131231321233311130300302",
+        "01022313110223320021111301202",
+        "01213211233201023121113300220",
+        "01320003033222032101311111311",
+        "03202230023312321232330020332"
+      ]
+    },
+    "notes": "Exact integer BigInt & pure Init-only Lean 4.36.0 certified K=5, N=29 QPSK probe codebook (40 \u00b7 5 \u00b7 9070; Parseval gap +646 above E_floor=8424) discovered via Stage A algebraic/FFT warm-starts + zero-header sm_89 CUDA single-warp 4-state Gibbs Parallel Tempering (flat-barrier S2S continuation, row-0 canonicalized via Theorem T4c)."
+  }
+}

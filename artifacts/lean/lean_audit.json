@@ -1,0 +1,109 @@
+{
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "production_files_verified": 12,
+  "public_theorems_audited": 224,
+  "axioms_union": [
+    "Quot.sound",
+    "propext"
+  ],
+  "allowed_axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "negative_controls_verified": 6,
+  "strict_results": [
+    {
+      "file": "P70Core.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "P70LevenshteinBounds.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_P70_N13.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_P70_N17.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_P70_N21.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_P70_N25.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_P70_N29.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_P70_N33.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_P70_N37.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_P70_N73.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_P70_N9.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_P70_N9_Optimal.lean",
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "negative_controls": [
+    {
+      "file": "neg/neg_broken_chirp_nonlinear.lean",
+      "returncode": 1,
+      "matched_pattern": "Tactic `decide` proved that the proposition"
+    },
+    {
+      "file": "neg/neg_fake_levenshtein_weight.lean",
+      "returncode": 1,
+      "matched_pattern": "Tactic `decide` proved that the proposition"
+    },
+    {
+      "file": "neg/neg_fake_lower_peak.lean",
+      "returncode": 1,
+      "matched_pattern": "Tactic `decide` proved that the proposition"
+    },
+    {
+      "file": "neg/neg_false_gcs_odd.lean",
+      "returncode": 1,
+      "matched_pattern": "Tactic `decide` proved that the proposition"
+    },
+    {
+      "file": "neg/neg_forbidden_norm_mod4.lean",
+      "returncode": 1,
+      "matched_pattern": "omega could not prove"
+    },
+    {
+      "file": "neg/neg_unnormalized_row0.lean",
+      "returncode": 1,
+      "matched_pattern": "Tactic `decide` proved that the proposition"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,383 @@
+{
+  "schema": "p70-frontier-records-v1",
+  "timestamp_utc": "2026-12-15T22:43:05.036315+00:00",
+  "device_name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "total_instances": 9,
+  "strictly_improved_count": 4,
+  "strict_peak_m_improved_count": 0,
+  "instances": {
+    "p70-n9-v1": {
+      "slug": "p70-n9-v1",
+      "K": 5,
+      "N": 9,
+      "status": "proven_optimal",
+      "strictly_beats_baseline": false,
+      "triple": [
+        10,
+        2,
+        846
+      ],
+      "display": "10 \u00b7 2 \u00b7 846",
+      "M": 10,
+      "C": 2,
+      "E": 846,
+      "M_over_N": 1.1111,
+      "baseline_triple": [
+        10,
+        2,
+        846
+      ],
+      "baseline_display": "10 \u00b7 2 \u00b7 846",
+      "delta_M": 0,
+      "delta_C": 0,
+      "delta_E": 0,
+      "energy_floor": 814,
+      "energy_gap": 32,
+      "levenshtein_exact_floor": 4.68449,
+      "levenshtein_s2s_floor": 5,
+      "smem_bytes": 2976,
+      "n_replicas": 1024,
+      "rounds": 144,
+      "total_gpu_moves": 2359296000,
+      "elapsed_sec": 7.095,
+      "blind_calibration_reproduced": true,
+      "sequences": [
+        "000200220",
+        "001113030",
+        "001311012",
+        "003133032",
+        "003331010"
+      ]
+    },
+    "p70-n13-v1": {
+      "slug": "p70-n13-v1",
+      "K": 5,
+      "N": 13,
+      "status": "settled_calibration",
+      "strictly_beats_baseline": false,
+      "triple": [
+        16,
+        17,
+        1766
+      ],
+      "display": "16 \u00b7 17 \u00b7 1766",
+      "M": 16,
+      "C": 17,
+      "E": 1766,
+      "M_over_N": 1.2308,
+      "baseline_triple": [
+        16,
+        1,
+        1734
+      ],
+      "baseline_display": "16 \u00b7 1 \u00b7 1734",
+      "delta_M": 0,
+      "delta_C": 16,
+      "delta_E": 32,
+      "energy_floor": 1696,
+      "energy_gap": 70,
+      "levenshtein_exact_floor": 6.686996,
+      "levenshtein_s2s_floor": 8,
+      "smem_bytes": 3408,
+      "n_replicas": 1024,
+      "rounds": 2031,
+      "total_gpu_moves": 33275904000,
+      "elapsed_sec": 98.45,
+      "blind_calibration_reproduced": true,
+      "sequences": [
+        "0000213132210",
+        "0121032032223",
+        "0122230221213",
+        "0133313303301",
+        "0323131102322"
+      ]
+    },
+    "p70-n17-v1": {
+      "slug": "p70-n17-v1",
+      "K": 5,
+      "N": 17,
+      "status": "matched_peak_m",
+      "strictly_beats_baseline": false,
+      "triple": [
+        20,
+        15,
+        3044
+      ],
+      "display": "20 \u00b7 15 \u00b7 3044",
+      "M": 20,
+      "C": 15,
+      "E": 3044,
+      "M_over_N": 1.1765,
+      "baseline_triple": [
+        20,
+        4,
+        3102
+      ],
+      "baseline_display": "20 \u00b7 4 \u00b7 3102",
+      "delta_M": 0,
+      "delta_C": 11,
+      "delta_E": -58,
+      "energy_floor": 2898,
+      "energy_gap": 146,
+      "levenshtein_exact_floor": 8.694849,
+      "levenshtein_s2s_floor": 9,
+      "smem_bytes": 3840,
+      "n_replicas": 1024,
+      "rounds": 1014,
+      "elapsed_sec": 55.026,
+      "sequences": [
+        "00013231220200232",
+        "00331000201223013",
+        "02111210111022322",
+        "02131220020200003",
+        "02332101132202021"
+      ]
+    },
+    "p70-n21-v1": {
+      "slug": "p70-n21-v1",
+      "K": 5,
+      "N": 21,
+      "status": "improved",
+      "strictly_beats_baseline": true,
+      "triple": [
+        26,
+        7,
+        4672
+      ],
+      "display": "26 \u00b7 7 \u00b7 4672",
+      "M": 26,
+      "C": 7,
+      "E": 4672,
+      "M_over_N": 1.2381,
+      "baseline_triple": [
+        26,
+        8,
+        4694
+      ],
+      "baseline_display": "26 \u00b7 8 \u00b7 4694",
+      "delta_M": 0,
+      "delta_C": -1,
+      "delta_E": -22,
+      "energy_floor": 4420,
+      "energy_gap": 252,
+      "levenshtein_exact_floor": 10.704795,
+      "levenshtein_s2s_floor": 13,
+      "smem_bytes": 4288,
+      "n_replicas": 1024,
+      "rounds": 1205,
+      "elapsed_sec": 65.037,
+      "sequences": [
+        "000120033322123233202",
+        "001322210321302300312",
+        "002131011110132010331",
+        "010113123301010301211",
+        "023101230210222011133"
+      ]
+    },
+    "p70-n25-v1": {
+      "slug": "p70-n25-v1",
+      "K": 5,
+      "N": 25,
+      "status": "improved",
+      "strictly_beats_baseline": true,
+      "triple": [
+        34,
+        10,
+        6504
+      ],
+      "display": "34 \u00b7 10 \u00b7 6504",
+      "M": 34,
+      "C": 10,
+      "E": 6504,
+      "M_over_N": 1.36,
+      "baseline_triple": [
+        34,
+        11,
+        6604
+      ],
+      "baseline_display": "34 \u00b7 11 \u00b7 6604",
+      "delta_M": 0,
+      "delta_C": -1,
+      "delta_E": -100,
+      "energy_floor": 6262,
+      "energy_gap": 242,
+      "levenshtein_exact_floor": 12.715786,
+      "levenshtein_s2s_floor": 13,
+      "smem_bytes": 4720,
+      "n_replicas": 1024,
+      "rounds": 648,
+      "elapsed_sec": 40.042,
+      "sequences": [
+        "0001102122113132023221011",
+        "0101331011303330102030122",
+        "0200223122210332103233300",
+        "0212331021101221300013002",
+        "0302230322311320231202220"
+      ]
+    },
+    "p70-n29-v1": {
+      "slug": "p70-n29-v1",
+      "K": 5,
+      "N": 29,
+      "status": "improved",
+      "strictly_beats_baseline": true,
+      "triple": [
+        40,
+        5,
+        9070
+      ],
+      "display": "40 \u00b7 5 \u00b7 9070",
+      "M": 40,
+      "C": 5,
+      "E": 9070,
+      "M_over_N": 1.3793,
+      "baseline_triple": [
+        40,
+        8,
+        9010
+      ],
+      "baseline_display": "40 \u00b7 8 \u00b7 9010",
+      "delta_M": 0,
+      "delta_C": -3,
+      "delta_E": 60,
+      "energy_floor": 8424,
+      "energy_gap": 646,
+      "levenshtein_exact_floor": 14.7274,
+      "levenshtein_s2s_floor": 16,
+      "smem_bytes": 5152,
+      "n_replicas": 1024,
+      "rounds": 759,
+      "elapsed_sec": 40.008,
+      "sequences": [
+        "00010131231321233311130300302",
+        "01022313110223320021111301202",
+        "01213211233201023121113300220",
+        "01320003033222032101311111311",
+        "03202230023312321232330020332"
+      ]
+    },
+    "p70-n33-v1": {
+      "slug": "p70-n33-v1",
+      "K": 5,
+      "N": 33,
+      "status": "matched_peak_m",
+      "strictly_beats_baseline": false,
+      "triple": [
+        49,
+        2,
+        11648
+      ],
+      "display": "49 \u00b7 2 \u00b7 11648",
+      "M": 49,
+      "C": 2,
+      "E": 11648,
+      "M_over_N": 1.4848,
+      "baseline_triple": [
+        49,
+        1,
+        11476
+      ],
+      "baseline_display": "49 \u00b7 1 \u00b7 11476",
+      "delta_M": 0,
+      "delta_C": 1,
+      "delta_E": 172,
+      "energy_floor": 10906,
+      "energy_gap": 742,
+      "levenshtein_exact_floor": 16.739335,
+      "levenshtein_s2s_floor": 17,
+      "smem_bytes": 5584,
+      "n_replicas": 1024,
+      "rounds": 958,
+      "elapsed_sec": 75.053,
+      "sequences": [
+        "000112112013303200310311101123031",
+        "002120212012011113101102031001212",
+        "010233111123121322130210322001300",
+        "020112220003012231302103023110033",
+        "020322111132330210001203003330211"
+      ]
+    },
+    "p70-n37-v1": {
+      "slug": "p70-n37-v1",
+      "K": 5,
+      "N": 37,
+      "status": "improved",
+      "strictly_beats_baseline": true,
+      "triple": [
+        52,
+        7,
+        14334
+      ],
+      "display": "52 \u00b7 7 \u00b7 14334",
+      "M": 52,
+      "C": 7,
+      "E": 14334,
+      "M_over_N": 1.4054,
+      "baseline_triple": [
+        52,
+        10,
+        14406
+      ],
+      "baseline_display": "52 \u00b7 10 \u00b7 14406",
+      "delta_M": 0,
+      "delta_C": -3,
+      "delta_E": -72,
+      "energy_floor": 13708,
+      "energy_gap": 626,
+      "levenshtein_exact_floor": 18.751519,
+      "levenshtein_s2s_floor": 20,
+      "smem_bytes": 6032,
+      "n_replicas": 1024,
+      "rounds": 639,
+      "elapsed_sec": 55.051,
+      "sequences": [
+        "0001302012303201230300100131322211113",
+        "0101130031032330132321203303210020333",
+        "0121002222232200112321230101003101323",
+        "0223132211320302110031102012011332010",
+        "0333221000110310310213130210123011220"
+      ]
+    },
+    "p70-n73-v1": {
+      "slug": "p70-n73-v1",
+      "K": 5,
+      "N": 73,
+      "status": "open_frontier",
+      "strictly_beats_baseline": false,
+      "triple": [
+        116,
+        2,
+        56644
+      ],
+      "display": "116 \u00b7 2 \u00b7 56644",
+      "M": 116,
+      "C": 2,
+      "E": 56644,
+      "M_over_N": 1.589,
+      "baseline_triple": [
+        101,
+        12,
+        56584
+      ],
+      "baseline_display": "101 \u00b7 12 \u00b7 56584",
+      "delta_M": 15,
+      "delta_C": -10,
+      "delta_E": 60,
+      "energy_floor": 53326,
+      "energy_gap": 3318,
+      "levenshtein_exact_floor": 36.86548,
+      "levenshtein_s2s_floor": 37,
+      "smem_bytes": 9952,
+      "n_replicas": 1024,
+      "rounds": 682,
+      "elapsed_sec": 110.155,
+      "sequences": [
+        "0000000101323331131201202132222112330312213212201300121131022001203121312",
+        "0033111311212120132233100023023300103132210002333132030001212131300001100",
+        "0111102123131212011302312002112123102213001132132011321233322231220210301",
+        "0223022111203210203102013021301230113210321100313133020000110013212112003",
+        "0310222223300221320232231213001010030321133232233021103301021232201002023"
+      ]
+    }
+  }
+}

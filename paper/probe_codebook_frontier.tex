@@ -1,0 +1,314 @@
+\documentclass[10pt]{article}
+\usepackage{jdendres-report}
+\usepackage{tikz}
+
+\setlength{\headheight}{19pt}
+
+\jdCategory{TECHNICAL MONOGRAPH · CC-BY-4.0}
+\jdVersion{v1.0.0}
+\jdDate{December 2026}
+\jdRunningTitle{Four-Phase MIMO Radar Probe Codebook Frontier (P70)}
+\jdRepo{https://github.com/inSeas0n/probe-codebook-frontier}{github.com/inSeas0n/probe-codebook-frontier}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdTitle{Four-Phase MIMO Radar Probe Codebook Frontier (P70): Complementary-Set Parseval Theory, Pure Init-Only Lean 4.36.0 Certificates, Zero-Header SMEM \texttt{sm\_89} CUDA Exact-Integer Engine, and Physical MIMO/Doppler/Pilot Benchmarks}
+
+\begin{document}
+
+\jdMakeTitle
+
+\begin{jdabstract}
+We present an end-to-end algebraic, formally verified, computational, and physical-benchmark study of the four-phase (QPSK, $\mathbb{Z}[i]$) five-transmitter MIMO radar probe codebook problem (\textbf{MinMax Arena Problem~P70}, \texttt{probe-codebook}) across all nine benchmark lengths $N \in \{9, 13, 17, 21, 25, 29, 33, 37, 73\}$, minimizing the exact integer lexicographic triple $(M, C, E)$ over all $25N - 15$ aperiodic auto- and cross-correlation sidelobe alignments.
+\textbf{Pillar~I (Formal Theory)} establishes a pure \texttt{Init}-only Lean~4.36.0 suite (zero Mathlib, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{native\_decide}, zero \texttt{grind}; verified across $12$ production modules and $6/6$ failing negative controls exiting \texttt{rc=1}) proving: (T1) the exact Complementary-Set Parseval Energy Identity $E = \frac{K(K-1)}{2}N^2 + \sum_{s=1}^{N-1}|\sum_{k=1}^K R_{k,k}(s)|^2$; (T2) odd-$K$/odd-$N$ QPSK complementary-set non-existence, sharp parity energy floor $E \ge 10N^2 + (N-1)/2$, and even-$E$ parity; (T3) Gaussian-norm mod-4 lag-parity and sum-of-two-squares (\texttt{S2S}) peak obstructions explaining narrow feasibility chasms ($16 \to 10$, $50 \to 40$); (T4) planar binary decomposition and invariance under the $1{,}920\times$ canonical symmetry group (including $\mathbb{Z}_4$-chirp gauge); exact rational Welch--Levenshtein weighted peak lower bounds for all nine lengths; an independent $N=9$ ($M \le 9$ UNSAT) optimality certificate backed by $1{,}342$ canonical orbits and $5/5$ kernel-checked $3$-colored $3$-cores; and exact-integer record certificates for all $9/9$ codebooks.
+\textbf{Pillar~II (Exact-Integer GPU Engine)} introduces a zero-\texttt{\#include}, zero-float \texttt{sm\_89} CUDA single-warp $4$-state Gibbs Parallel Tempering engine in shared memory ($840$\,B--$9.6$\,KiB, $0/10{,}000$ differential mismatches against pure-Python exact BigInt) operating at ${\sim}350$\,million Gibbs steps/s. Using a low-barrier mid-step continuous squeeze potential that avoids quartic glass walls, it strictly improves \textbf{4/7} open MinMax Arena records ($N=21$: $26{\cdot}7{\cdot}4672$; $N=25$: $34{\cdot}10{\cdot}6504$; $N=29$: $40{\cdot}5{\cdot}9070$; $N=37$: $52{\cdot}7{\cdot}14334$), matches peak $M$ on $6/7$ open instances ($N=17, 33$ included), reproduces blind $N=9$ ($10{\cdot}2{\cdot}846$) and peak $M=16$ on $N=13$ from random seeds, and maps empirical $M(K,N)/N$ scaling across $52$ grid points ($K \in \{3..6\}$, $N \in [9..129]$).
+\textbf{Pillar~III (CPU-Only Physical Benchmarks)} evaluates certified codebooks at $0$\,B GPU VRAM ($n_{\text{boot}} = 5{,}000$ paired cluster bootstrap across $500$ clusters), demonstrating $2.6\times$--$8.9\times$ higher weak-target radar detection $P_d$ ($P_{fa}=10^{-3}$, $p=0.0002$), quantifying honest Range-Doppler erosion ($+3.45$ to $+4.16$\,dB PSLR loss over $\nu N \in [0, 0.30]$), and reducing asynchronous $5$-user multipath pilot LS MSE by $22.2\%$ at $N=33$ ($p=0.0002$) at exact $0.00$\,dB PAPR, with degenerate-codebook negative controls rejected across all three suites at $p < 0.001$.
+\end{jdabstract}
+
+\jdkpistrip
+  {4/7 Open Beaten}{Strict live records improved ($N=21,25,29,37$); $8/9$ exact peak $M$ matched}
+  {12 Lean Files}{224 pure \texttt{Init} Lean~4.36.0 theorems; axioms $\subseteq \{\texttt{propext},\texttt{Quot.sound}\}$; $6/6$ neg ctrls}
+  {0 / 10,000 Drift}{Zero-\texttt{\#include}, zero-float \texttt{sm\_89} CUDA exact-integer oracle vs.\ BigInt}
+  {0 B GPU Pillar III}{$5{,}000$-boot MIMO radar, Doppler \& multipath suites; all neg ctrls $p<0.001$}
+
+\section{Introduction and Epistemic Scope}
+
+Constant-modulus four-phase (QPSK) waveform libraries play a foundational role in colocated multiple-input multiple-output (MIMO) radar probing and asynchronous multi-user 6G/UWB pilot signaling, where power amplifiers require $0.00$\,dB peak-to-average power ratio (PAPR) while matched-filter receivers must simultaneously suppress auto-correlation range sidelobes and inter-channel cross-correlation leakage across all nonzero relative delays.
+
+Let $K = 5$ denote the number of transmit channels and $N \ge 2$ the chip length. A four-phase codebook $X = (x_0, \dots, x_{K-1}) \in \{1, i, -1, -i\}^{K \times N}$ (encoded canonically over $\mathbb{Z}_4$ via $p \mapsto i^p$ with row-0 phase normalization $x_{k,0} = 1$) induces the exact Gaussian-integer aperiodic correlations
+\begin{equation}\label{eq:corr}
+R_{a,b}(\tau) \;=\; \sum_{t = \max(0, -\tau)}^{\min(N-1, N-1-\tau)} x_{a, t+\tau}\,\overline{x_{b,t}} \;\in\; \mathbb{Z}[i], \qquad -(N-1) \le \tau \le N-1.
+\end{equation}
+Excluding the $K$ main-lobe peaks $R_{a,a}(0) = N$, the problem collects all $E_{\text{cnt}}(K,N) = K(N-1) + \binom{K}{2}(2N-1) = 25N - 15$ one-sided off-main-lobe squared magnitudes $|R|^2 \in \mathbb{Z}_{\ge 0}$ (using Hermitian symmetry $|R_{a,a}(-\tau)|^2 = |R_{a,a}(\tau)|^2$ and $|R_{b,a}(-\tau)|^2 = |R_{a,b}(\tau)|^2$) and minimizes the exact integer lexicographic triple
+\begin{equation}\label{eq:triple}
+\mathrm{Score}(X) \;=\; \bigl(M(X),\; C(X),\; E(X)\bigr),
+\end{equation}
+where $M(X) = \max_e |R_e|^2$ is the peak squared sidelobe norm, $C(X) = \#\{e : |R_e|^2 = M(X)\}$ is the peak tie multiplicity, and $E(X) = \sum_e |R_e|^2$ is the total one-sided integrated sidelobe energy.
+
+\begin{jdcallout}[GRBlue]{Strict Four-Tier Epistemic Segregation}
+Throughout this monograph we maintain hard epistemic boundaries across four evidence tiers:
+\begin{itemize}
+  \item \textbf{Tier 1a (Unconditional Machine-Checked Proofs):} Pure \texttt{Init}-only Lean~4.36.0 theorems (\texttt{P70Core.lean}, \texttt{P70LevenshteinBounds.lean}, \texttt{Cert\_P70\_N9\_Optimal.lean}, and $9/9$ \texttt{Cert\_P70\_N*.lean}), compiled with \texttt{-D warningAsError=true -D warn.sorry=true} and audited to depend strictly on $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$.
+  \item \textbf{Tier 2 (Exact Finite-Space \& Zero-Drift Computational Evidence):} Exhaustive $1{,}342$-orbit CPU $N=9$ ($M \le 9$) clique-reduction ledger, bounded CPU $N=17$ ($M \le 18, 17$) clique-density probes, and \texttt{sm\_89} CUDA exact-integer discovery re-verified bit-for-bit by an independent pure-Python arbitrary-precision BigInt scorer.
+  \item \textbf{Tier 3 (Empirical Scaling \& Physical Simulations):} $52$-point $(K,N)$ asymptotic scaling sweeps and strictly CPU-only ($0$\,B GPU) Monte Carlo MIMO radar, Range-Doppler, and multipath channel estimation benchmarks with paired cluster bootstrap ($n_{\text{boot}} = 5{,}000$).
+  \item \textbf{External Submission Gate (Hard Policy H2):} All nine MinMax Arena submission packets are staged strictly as dry-run JSON bundles (\texttt{external\_submission\_executed: false}); no live external API POST or remote release has been executed automatically.
+\end{itemize}
+\end{jdcallout}
+
+\section{Pillar I: Algebraic Theory and Pure \texttt{Init}-Only Lean 4.36.0 Proofs}
+
+Every analytical claim below is formally proved in pure \texttt{Init}-only Lean~4.36.0 without Mathlib, floating-point arithmetic, \texttt{Classical.choice}, \texttt{native\_decide}, \texttt{grind}, or \texttt{sorry}.
+
+\subsection{Universal Parseval Identity, Parity Floors, and \texorpdfstring{$\mathbb{Z}[i]$}{Z[i]} Obstructions}
+
+\begin{theorem}[T1: Exact Complementary-Set Parseval Energy Identity (\texttt{parseval\_gcs\_energy\_identity})]
+For arbitrary $K \ge 1$, $N \ge 1$, and any four-phase codebook $X \in \{1, i, -1, -i\}^{K \times N}$, let $S(s) = \sum_{k=0}^{K-1} R_{k,k}(s) \in \mathbb{Z}[i]$ denote the aggregate autocorrelation at lag $s$. Then
+\begin{equation}\label{eq:parseval}
+E(X) \;=\; \frac{K(K-1)}{2}\,N^2 \;+\; \sum_{s=1}^{N-1} \bigl|S(s)\bigr|^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof structure in \texttt{P70Core.lean}]
+Expanding $\sum_{a,b} \sum_{\tau} |R_{a,b}(\tau)|^2 = K N^2 + 2 E(X)$ as a quadruple finite sum over $p + q' = p' + q$ and reindexing along diagonal shifts $s = p - q$ yields $\sum_{s=-(N-1)}^{N-1} |S(s)|^2 = K^2 N^2 + 2 \sum_{s=1}^{N-1} |S(s)|^2$ purely via finite-sum telescoping (\texttt{quad\_split\_by\_diff}), avoiding any Fourier transform or complex analysis library. Subtracting $K N^2$ and dividing by $2$ gives~\eqref{eq:parseval}.
+\end{proof}
+
+Equation~\eqref{eq:parseval} immediately confers two algorithmic and structural consequences. First, changing a single QPSK symbol $x_{k,t}$ alters $E(X)$ \emph{solely} through the $N-1$ aggregate autocorrelation sums $S(1), \dots, S(N-1)$, cutting exact incremental energy evaluation from $O(K^2 N)$ to $O(N)$ integer operations. Second, it proves that exact QPSK Golay complementary sets cannot exist for odd $K$ and odd $N$:
+
+\begin{theorem}[T2: Odd-$K$/Odd-$N$ Non-Existence and Sharp Energy Parity (\texttt{odd\_qpsk\_no\_gcs\_and\_energy\_floor})]
+If $K$ and $N$ are both odd, then for every even lag $s \in \{2, 4, \dots, N-1\}$, $S(s)$ sums $K(N-s) \equiv 1 \pmod 2$ unit elements of $\{1, i, -1, -i\}$, forcing $\operatorname{Re}(S(s)) + \operatorname{Im}(S(s)) \equiv 1 \pmod 2$ and hence $|S(s)|^2 \equiv 1 \pmod 4 \ge 1$. Specializing to $K = 5$ and $N \equiv 1 \pmod 4$ yields the unconditional sharp floor and global evenness invariant
+\begin{equation}\label{eq:efloor}
+E(X) \;\ge\; E_{\text{floor}}(N) \;:=\; 10 N^2 + \frac{N-1}{2}, \qquad 2 \mid E(X).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[T3: Gaussian-Norm Lag-Parity and Sum-of-Two-Squares Peak Obstruction]
+Every correlation $R_{a,b}(\tau) = u + iv \in \mathbb{Z}[i]$ with overlap length $L = N - |\tau|$ satisfies $u + v \equiv L \pmod 2$:
+\begin{enumerate}
+  \item Odd overlap $L$ (including all $\binom{5}{2}=10$ zero-lag cross-correlations whenever $N$ is odd) forces $|R|^2 \equiv 1 \pmod 4 \ge 1$; zero-lag cross-orthogonality is algebraically impossible.
+  \item Even overlap $L$ forces $|R|^2 \equiv 0 \text{ or } 2 \pmod 4$.
+  \item No integer containing an odd-exponent prime factor $p \equiv 3 \pmod 4$ can occur as $|R|^2$. In particular, $M \notin \{3, 6, 7, 11, 12, 14, 15, 19, 21, 22, 23, 24,\allowbreak\ 27, 28, 30, 31, 33, 35, 38, 39, 42, 43, 44, 46, 47, 48, 51, \dots\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Even-\texttt{S2S} Parity Chasms Explain Hard Solver Cliffs]
+Theorem~T3 creates sharp parity-segregated gaps directly below critical peaks. At $N=13$, demanding $M \le 16$ with small tie count $C$ forces almost all $150$ even-overlap lags to drop across the forbidden gap $\{12, 14, 15\}$ straight from $16 = 4^2+0^2$ down to $10 = 3^2+1^2$ ($0.769\,N$), whereas odd lags remain permitted at $13 = 3^2+2^2$ ($1.000\,N$). At $N=33$, eliminating $|R|^2 = 50$ ($12$ Gaussian lattice points: $(\pm 7, \pm 1)$, $(\pm 5, \pm 5)$) forces every even-overlap lag to drop across the $10$-unit forbidden chasm $\{42, 44, 46, 48\}$ straight down to $40 = 6^2+2^2$.
+\end{remark}
+
+\begin{theorem}[T4: Planar Binary Decomposition and $1{,}920\times$ Symmetry Group (\texttt{symmetry\_group\_1920\_invariance})]
+Under the $45^\circ$ rotation $(1+i)x_k = u_k + i v_k$ with $u_k, v_k \in \{-1, +1\}^N$, $2 R_{x,y}(\tau) = (R_{u_x,u_y}(\tau) + R_{v_x,v_y}(\tau)) + i(R_{v_x,u_y}(\tau) - R_{u_x,v_y}(\tau))$. Moreover, after quotienting the $4^K$ per-channel phase group via $x_{k,0} = 1$, the full lexicographic score $(M, C, E)$ is strictly invariant under $K! = 120$ channel permutations, $4$ linear $\mathbb{Z}_4$-chirp modulations $x_{k,t} \mapsto i^{a t} x_{k,t}$ ($a \in \mathbb{Z}_4$), $2$ simultaneous conjugations, and $2$ simultaneous reversals with row-0 re-normalization ($120 \times 4 \times 2 \times 2 = 1{,}920\times$ exact canonical quotient).
+\end{theorem}
+
+\subsection{Exact Rational Welch--Levenshtein Lower Bounds and \texorpdfstring{$N=9$}{N=9} Optimality}
+
+In \texttt{P70LevenshteinBounds.lean}, we prove the division-free integer positive-semidefinite Gram diagonal inequality $\operatorname{Tr}(A^2) \ge \sum_{\ell=0}^{N+m-2} A_{\ell,\ell}^2$ for $A = \sum_{k=0}^{K-1} \sum_{s=0}^{m-1} w_s (S^s x_k)(S^s x_k)^*$ directly over $\mathbb{Z}[i]$ using only non-negativity of Gaussian norms $|A_{i,j}|^2 \ge 0$:
+\begin{equation}\label{eq:lev}
+M(X)\left(K W^2 - \sum_{s=0}^{m-1} w_s^2\right) \;\ge\; K \sum_{\ell=0}^{N+m-2} c_\ell(w)^2 - N^2 \sum_{s=0}^{m-1} w_s^2, \qquad W = \sum_{s=0}^{m-1} w_s,
+\end{equation}
+where $c_\ell(w) = \sum_{s=\max(0,\ell-N+1)}^{\min(m-1,\ell)} w_s$. Instantiating explicit integer sine-window weights $w_s \in \mathbb{N}$ via balanced $O(\log N)$-depth \texttt{WTree} certificates and applying Theorem~T3 lifts the rational floors to exact \texttt{S2S} peak lower bounds $M \ge 5, 8, 9, 13, 13, 16, 17, 20, 37$ for $N = 9, 13, 17, 21, 25, 29, 33, 37, 73$, respectively.
+
+For $N=9$, we combine an exhaustive Tier~2 CPU orbit enumeration ($1{,}342$ canonical anchor orbits under the $1{,}920\times$ symmetry group; \texttt{artifacts/frontier/n9\_exact\_unsat\_proof.json}) with Tier~1a kernel-checked formal certificates in \texttt{Cert\_P70\_N9\_Optimal.lean}: (i) \texttt{n9\_m9\_implies\_distinct\_k5} proves any $M \le 9$ solution forms a $5$-clique in the exact compatibility graph $G(9,9)$; (ii) \texttt{no\_k4\_of\_3coloring} and \texttt{k4\_vertex\_has\_3\_neighbors} certify $3$-core peeling and pigeonhole $K_4$-exclusion; (iii) all $5$ surviving $3$-cores ($44, 30, 12, 5, 7$ vertices) are kernel-verified $3$-colorable via explicit lag violation witnesses; and (iv) \texttt{n9Opt} is verified at exact $(10, 2, 846)$. Notably, the optimal $N=9$ codebook exhibits a $\mathbb{Z}_2^2$-coset structure on channels $0..3$ ($\{x, s_1 x, s_2 x, s_1 s_2 x\}$ with $\max_{\text{auto}} = 8$, $\max_{\text{cross}} \le 9$) cancelled by channel~4 (\texttt{010101210}).
+
+\section{Pillar II: Zero-Header \texttt{sm\_89} CUDA Engine and Record Discovery}
+
+\subsection{Architecture, Mechanical Walls, and Low-Barrier Mid-Step Continuation}
+
+Our GPU discovery engine (\texttt{cuda/p70\_smem\_sm89.cu}) obeys two strict mechanical walls: zero \texttt{\#include} directives (compiled dynamically via NVRTC \texttt{--gpu-architecture=sm\_89}) and zero floating-point correlation arithmetic. Every replica runs as a single warp ($32$ threads, zero \texttt{\_\_syncthreads()}) holding \texttt{hist[512]}, \texttt{int16\_t R\_re/R\_im[25N-15]}, \texttt{int16\_t S\_re/S\_im[N-1]}, and \texttt{uint8\_t seq[5N]} strictly inside $2.98$--$9.60$\,KiB of shared memory, while reading the $512$-entry integer penalty lookup table \texttt{in\_pen\_lut} and $256$-entry fixed-point Boltzmann table \texttt{in\_exp\_lut} from L1 cache.
+
+On each step, all $32$ lanes simultaneously evaluate all three alternative QPSK phases $p' \in \{p+1, p+2, p+3\} \bmod 4$ across the $9N - 5$ affected correlation lags in registers, reduce exact $\Delta V$ and exact Parseval $\Delta E$ via warp shuffles, perform exact $4$-state Gibbs/Heat-Bath Boltzmann sampling in fixed-point integer arithmetic, and update \texttt{hist[512]} for $O(1)$ exact $(M, C, E)$ tracking. Across $1{,}024$ replicas ($64$ independent $16$-rung Parallel Tempering ladders matched to the $66$ SMs of an RTX~4070~Ti~SUPER), this sustains $250$--$354$\,million Gibbs steps/s (${\sim}10^9$ phase evaluations/s).
+
+\begin{jdcallout}[AnthroClay]{Algorithmic Discovery: Breaking Quartic Glass Walls via Mid-Step Continuation}
+Quadratic excess hinges $\sum \max(0, |R|^2 - M_t)^2$ are \emph{quartic} in $|R|$ and induce $+30{,}000$ single-flip energy cliffs that freeze Parallel Tempering $1$--$5$ \texttt{S2S} steps above frontier records. Pure flat-barrier potentials ($0$ for $|R|^2 \le M_t$, $100 + \alpha(|R|^2 - M_t)$ for $|R|^2 > M_t$) break peak $M$ rapidly but cannot squeeze tie count $C$ inside a newly cracked $M$-manifold without hot-rung freezing or retreating to $M+1$. Our \textbf{mid-step continuous squeeze potential} assigns $0$ for $|R|^2 < M_{\text{lock}}$, $p_{\text{eq}} \in [30, 35]$ at $|R|^2 = M_{\text{lock}}$, and $110 + \alpha(|R|^2 - M_{\text{lock}} - 1)$ for $|R|^2 > M_{\text{lock}}$ across a tight critical ladder $T \in [0, 12..88]$, keeping the single-defect barrier $\Delta = 80$ below $T_{\text{hi}}$ while cleanly squeezing $C \to 1$ and polishing $E$ in the closing $15\%$ window via $15\times$-scaled $w_E = 1$ continuation.
+\end{jdcallout}
+
+\subsection{Exactness Oracle, Blind Calibration, and 9/9 Frontier Ledger}
+
+Prior to any discovery sweep, \texttt{p70\_verify\_delta\_kernel} passed a $10{,}000$-move differential exactness oracle ($5{,}000$ moves at $N=9$, $3{,}000$ at $N=33$, $2{,}000$ at $N=73$, exercising all $t \in [0, N-1]$ including boundary $t=0$ via Theorem~T4 row-0 re-normalization) with \textbf{0/10,000 mismatches} against pure-Python exact BigInt scoring (\texttt{cuda\_oracle\_10k.json}). Blind calibration strictly from uniform random QPSK seeds reproduced the proven $N=9$ global optimum $10{\cdot}2{\cdot}846$ in $7.10$\,s (round $144$) and reproduced the settled optimal peak $M=16$ on $N=13$ ($16{\cdot}17{\cdot}1766$, $98.45$\,s, round $2031$), transparently documenting the $16 \to 10$ even-\texttt{S2S} parity barrier preventing single-flip $C=17 \to 1$ descent in finite wall-clock time.
+
+\begin{table}[H]
+\centering
+\caption{Exact-integer frontier ledger across all 9 live MinMax Arena \texttt{P70} instances ($K=5$, QPSK), pinned against the \texttt{2026-12-15} live snapshot. Every witness is row-0 canonicalized, zero-drift BigInt verified, and kernel-certified in pure \texttt{Init}-only Lean~4.36.0 (\texttt{lean/certs/Cert\_P70\_N*.lean}).}
+\label{tab:frontier}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}rllccrrcl@{}}
+\toprule
+\jdheadrow
+$N$ & Status & Live \texttt{2026-12-15} & Certified Witness & $M/N$ & $\Delta E_{\text{gap}}$ & Lev \texttt{S2S} & Delta ($\Delta M, \Delta C, \Delta E$) & Lean Cert \\
+\midrule
+$9$  & Proven opt.     & $10{\cdot}2{\cdot}846$     & $10{\cdot}2{\cdot}846$     & $1.111$ & $+32$   & $\ge 5$  & $(0,\, 0,\, 0)$      & \texttt{Cert\_P70\_N9} \\
+$13$ & Blind peak-$M$  & $16{\cdot}1{\cdot}1734$    & $16{\cdot}17{\cdot}1766$   & $1.231$ & $+70$   & $\ge 8$  & $(0,\, +16,\, +32)$  & \texttt{Cert\_P70\_N13} \\
+$17$ & Matched peak $M$& $20{\cdot}4{\cdot}3102$    & $20{\cdot}15{\cdot}3044$   & $1.176$ & $+146$  & $\ge 9$  & $(0,\, +11,\, -58)$  & \texttt{Cert\_P70\_N17} \\
+$21$ & \textbf{Beaten} & $26{\cdot}8{\cdot}4694$    & \textbf{$26{\cdot}7{\cdot}4672$}  & $1.238$ & $+252$  & $\ge 13$ & $\mathbf{(0,\, -1,\, -22)}$   & \texttt{Cert\_P70\_N21} \\
+$25$ & \textbf{Beaten} & $34{\cdot}11{\cdot}6604$   & \textbf{$34{\cdot}10{\cdot}6504$} & $1.360$ & $+242$  & $\ge 13$ & $\mathbf{(0,\, -1,\, -100)}$  & \texttt{Cert\_P70\_N25} \\
+$29$ & \textbf{Beaten} & $40{\cdot}8{\cdot}9010$    & \textbf{$40{\cdot}5{\cdot}9070$}  & $1.379$ & $+646$  & $\ge 16$ & $\mathbf{(0,\, -3,\, +60)}$   & \texttt{Cert\_P70\_N29} \\
+$33$ & Matched peak $M$& $49{\cdot}1{\cdot}11476$   & $49{\cdot}2{\cdot}11648$   & $1.485$ & $+742$  & $\ge 17$ & $(0,\, +1,\, +172)$  & \texttt{Cert\_P70\_N33} \\
+$37$ & \textbf{Beaten} & $52{\cdot}10{\cdot}14406$  & \textbf{$52{\cdot}7{\cdot}14334$} & $1.405$ & $+626$  & $\ge 20$ & $\mathbf{(0,\, -3,\, -72)}$   & \texttt{Cert\_P70\_N37} \\
+$73$ & Open frontier   & $101{\cdot}12{\cdot}56584$ & $116{\cdot}2{\cdot}56644$  & $1.589$ & $+3318$ & $\ge 37$ & $(+15,\, -10,\, +60)$& \texttt{Cert\_P70\_N73} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As summarized in Table~\ref{tab:frontier}, the GPU engine strictly surpasses \textbf{4/7} live open MinMax Arena records ($N \in \{21, 25, 29, 37\}$, reducing peak ties by $1$--$3$ and sidelobe energy by up to $100$) and matches the live peak $M$ on $6/7$ open instances ($8/9$ overall). A bounded CPU branch-and-bound clique feasibility probe on $N=17$ (\texttt{n17\_bb\_probe.json}, $4{,}096$ low-autocorrelation candidates) reveals why $M=20$ is tight: compatibility edge density collapses from $1.18\times 10^{-3}$ ($\max \omega = 3$) at $M \le 18$ down to $3.35\times 10^{-4}$ ($\max \omega = 2$, zero triangles) at $M \le 17$.
+
+\subsection{Asymptotic \texorpdfstring{$M(K,N)/N$}{M(K,N)/N} Scaling Study (\texorpdfstring{$K \in \{3..6\}$, $N \le 129$}{K in 3..6, N <= 129})}
+
+Across $52$ grid points ($K \in \{3, 4, 5, 6\} \times N \in \{9, 13, 17, 21, 25, 29, 33, 37, 49, 65, 73, 97, 129\}$; \texttt{artifacts/scaling/scaling\_sweep.json}), our Gibbs-PT engine cuts peak squared sidelobes $M$ by $67\%$--$76\%$ relative to uniform random QPSK medians across every $(K,N)$ cell while remaining strictly bounded above our exact Welch--Levenshtein \texttt{S2S} floor. Figure~\ref{fig:scaling} illustrates the empirical $M(K,N)/N$ growth curves for $K=3,4,5,6$ alongside the exact $K=5$ Levenshtein lower bound ($M/N \approx 0.50$).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.072cm, y=2.1cm]
+  % Axes
+  \draw[GRSlate, line width=0.6pt] (0,0) -- (135,0);
+  \draw[GRSlate, line width=0.6pt] (0,0) -- (0,2.35);
+  % Horizontal gridlines
+  \foreach \y/\lbl in {0.5/0.5, 1.0/1.0, 1.5/1.5, 2.0/2.0} {
+    \draw[GRBorder, dashed, line width=0.4pt] (0,\y) -- (133,\y);
+    \node[left, font=\sffamily\footnotesize, text=GRSlate] at (-2,\y) {\lbl};
+  }
+  % X ticks
+  \foreach \x in {9, 25, 49, 73, 97, 129} {
+    \draw[GRSlate, line width=0.5pt] (\x,0) -- (\x,-0.04);
+    \node[below, font=\sffamily\footnotesize, text=GRSlate] at (\x,-0.06) {\x};
+  }
+  \node[below, font=\sffamily\small, text=GRInk] at (66,-0.28) {Sequence Length $N$};
+  \node[rotate=90, above, font=\sffamily\small, text=GRInk] at (-13,1.15) {Normalized Peak $M(K,N)/N$};
+
+  % Exact K=5 Levenshtein S2S floor
+  \draw[GRMuted, dashed, line width=0.9pt]
+    (9,0.556) -- (13,0.615) -- (17,0.529) -- (21,0.619) -- (25,0.520) -- (29,0.552)
+    -- (33,0.515) -- (37,0.541) -- (49,0.510) -- (65,0.523) -- (73,0.507) -- (97,0.505) -- (129,0.527);
+  \node[right, font=\sffamily\scriptsize, text=GRMuted] at (130,0.52) {Lev $K=5$};
+
+  % K=3 curve
+  \draw[GRGreen, line width=1.1pt]
+    (9,0.889) -- (13,1.000) -- (17,1.000) -- (21,0.952) -- (25,1.040) -- (29,1.103)
+    -- (33,1.091) -- (37,1.108) -- (49,1.184) -- (65,1.246) -- (73,1.233) -- (97,1.289) -- (129,1.380);
+  \node[right, font=\sffamily\scriptsize, text=GRGreen] at (130,1.38) {$K=3$};
+
+  % K=4 curve
+  \draw[GRYellow, line width=1.1pt]
+    (9,1.000) -- (13,1.231) -- (17,1.176) -- (21,1.238) -- (25,1.360) -- (29,1.276)
+    -- (33,1.242) -- (37,1.351) -- (49,1.388) -- (65,1.492) -- (73,1.452) -- (97,1.536) -- (129,1.612);
+  \node[right, font=\sffamily\scriptsize, text=AnthroClay] at (130,1.61) {$K=4$};
+
+  % K=5 curve (using certified records where available)
+  \draw[GRBlue, line width=1.35pt]
+    (9,1.111) -- (13,1.231) -- (17,1.176) -- (21,1.238) -- (25,1.360) -- (29,1.379)
+    -- (33,1.485) -- (37,1.405) -- (49,1.633) -- (65,1.631) -- (73,1.589) -- (97,1.753) -- (129,1.868);
+  \foreach \x/\y in {9/1.111, 13/1.231, 17/1.176, 21/1.238, 25/1.360, 29/1.379, 33/1.485, 37/1.405, 73/1.589} {
+    \fill[GRBlue] (\x,\y) circle (1.8pt);
+  }
+  \node[right, font=\sffamily\scriptsize, text=GRBlue] at (130,1.87) {$K=5$ (P70)};
+
+  % K=6 curve
+  \draw[GRRed, line width=1.1pt]
+    (9,1.444) -- (13,1.385) -- (17,1.529) -- (21,1.524) -- (25,1.600) -- (29,1.690)
+    -- (33,1.758) -- (37,1.757) -- (49,1.735) -- (65,1.800) -- (73,1.973) -- (97,2.000) -- (129,2.178);
+  \node[right, font=\sffamily\scriptsize, text=GRRed] at (130,2.18) {$K=6$};
+\end{tikzpicture}
+\caption{Empirical normalized peak squared sidelobe $M(K,N)/N$ across $52$ $(K,N)$ points ($N \in [9..129]$, $K \in \{3,4,5,6\}$) compared against the exact Tier~1a $K=5$ Welch--Levenshtein \texttt{S2S} lower bound. Filled circles denote Lean-certified \texttt{P70} records.}
+\label{fig:scaling}
+\end{figure}
+
+\section{Pillar III: Strictly CPU-Only Physical MIMO, Doppler, and 6G Pilot Benchmarks}
+
+All physical evaluations (\texttt{src/p70\_codebook/pillar3\_bench.py}) executed strictly at $0$\,B GPU VRAM (\texttt{CUDA\_VISIBLE\_DEVICES=-1}) using deterministic common random numbers across $C = 500$ independent scene/channel clusters and $n_{\text{boot}} = 5{,}000$ paired cluster bootstrap resamples.
+
+\subsection{Suite 1: 5-TX MIMO Radar Masked Weak-Target Detection}
+
+A strong $0$\,dB scatterer and a weak secondary target at $\{-10, -14, -18\}$\,dB are placed at randomized range-TX offsets probing the top-quartile aperiodic sidelobe masking cells under $20$\,dB AWGN, with per-waveform Neyman--Pearson thresholds empirically calibrated at exact $P_{fa} = 10^{-3}$. Table~\ref{tab:pillar3} reports PSLR, ISL, and weak-target detection probability $P_d$ at $-14$\,dB. At $N=33$, \texttt{P70-Opt} delivers $-13.47$\,dB PSLR ($4.17$\,dB better than Quantized Zadoff--Chu and $5.98$\,dB better than Haar-random QPSK) and raises weak-target $P_d$ from $0.215$ (ZC) and $0.063$ (Haar random) to \textbf{$0.562$} ($p = 0.0002$). At $N=73$, \texttt{P70-Opt} reaches $P_d = 0.9996$ at $-10$\,dB and $0.704$ at $-14$\,dB ($p = 0.0002$ vs.\ all comparators and the degenerate coherent control).
+
+\subsection{Suite 2: Range-Doppler Ambiguity Phase Boundary (Honest Trade-Off Map)}
+
+Sweeping normalized target Doppler $\nu N \in [0, 0.30]$ reveals a transparent physical boundary rather than claiming universal Doppler immunity (Figure~\ref{fig:doppler}). Because \texttt{P70} optimizes strictly at $\nu = 0$, off-main-lobe ambiguity PSLR degrades monotonically by $+3.45$\,dB at $N=33$ ($-13.47 \to -10.02$\,dB) and by $+4.16$\,dB at $N=73$ ($-16.62 \to -12.46$\,dB), compounding with $-1.33$\,dB zero-lag coherent main-lobe $\mathrm{sinc}^2(\nu N)$ rolloff for a total effective Signal-to-Sidelobe Ratio (SSR) erosion of $4.77$\,dB ($N=33$) and $5.48$\,dB ($N=73$) at $\nu N = 0.30$. While \texttt{P70-Opt} still maintains lower simultaneous $5$-TX cross-ambiguity PSLR than unconstrained continuous coprime Zadoff--Chu roots across $[0, 0.30]$ ($-10.02$ vs.\ $-6.88$\,dB at $N=33$; $-12.46$ vs.\ $-6.88$\,dB at $N=73$), high-Doppler regimes ($\nu N \gtrsim 0.30$) require explicit Doppler-bank compensation or single-channel ridge-tracking LFM waveforms.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=28cm, y=0.22cm]
+  % Axes (x in [0, 0.30], y in [-18, 0] shifted by +18 -> [0, 18])
+  \draw[GRSlate, line width=0.6pt] (0,0) -- (0.315,0);
+  \draw[GRSlate, line width=0.6pt] (0,0) -- (0,18.8);
+  \foreach \yval/\ypos in {-18/0, -15/3, -12/6, -9/9, -6/12, -3/15, 0/18} {
+    \draw[GRBorder, dashed, line width=0.4pt] (0,\ypos) -- (0.31,\ypos);
+    \node[left, font=\sffamily\footnotesize, text=GRSlate] at (-0.008,\ypos) {\yval};
+  }
+  \foreach \x in {0.00, 0.06, 0.12, 0.18, 0.24, 0.30} {
+    \draw[GRSlate, line width=0.5pt] (\x,0) -- (\x,-0.35);
+    \node[below, font=\sffamily\footnotesize, text=GRSlate] at (\x,-0.5) {\x};
+  }
+  \node[below, font=\sffamily\small, text=GRInk] at (0.15,-2.3) {Normalized Target Doppler $\nu N$};
+  \node[rotate=90, above, font=\sffamily\small, text=GRInk] at (-0.042,9.2) {Ambiguity PSLR (dB, lower is better)};
+
+  % Degenerate coherent control (N=73)
+  \draw[GRRed, dotted, line width=1.1pt]
+    (0.00,18.00) -- (0.04,17.98) -- (0.08,17.91) -- (0.12,17.79) -- (0.18,17.53) -- (0.26,17.01) -- (0.30,16.67);
+  \node[right, font=\sffamily\scriptsize, text=GRRed] at (0.303,16.67) {Degenerate ctrl};
+
+  % Continuous ZC N=73
+  \draw[AnthroClay, dashed, line width=1.0pt]
+    (0.00,8.06) -- (0.04,8.42) -- (0.08,8.76) -- (0.12,9.13) -- (0.18,9.78) -- (0.26,10.71) -- (0.30,11.12);
+  \node[right, font=\sffamily\scriptsize, text=AnthroClay] at (0.303,11.12) {Cont.\ ZC ($N=73$)};
+
+  % Haar random QPSK N=73
+  \draw[GRMuted, line width=0.9pt]
+    (0.00,6.86) -- (0.04,6.97) -- (0.08,7.04) -- (0.12,7.07) -- (0.18,7.01) -- (0.26,6.76) -- (0.30,6.55);
+  \node[right, font=\sffamily\scriptsize, text=GRMuted] at (0.303,6.55) {Haar rand ($N=73$)};
+
+  % P70-Opt N=33
+  \draw[GRGreen, line width=1.2pt]
+    (0.00,4.53) -- (0.04,4.54) -- (0.08,4.90) -- (0.12,5.51) -- (0.18,6.30) -- (0.26,7.49) -- (0.30,7.98);
+  \node[right, font=\sffamily\scriptsize, text=GRGreen] at (0.303,8.15) {\texttt{P70-Opt} ($N=33$)};
+
+  % P70-Opt N=73
+  \draw[GRBlue, line width=1.4pt]
+    (0.00,1.38) -- (0.04,2.16) -- (0.08,2.93) -- (0.12,3.59) -- (0.18,4.41) -- (0.26,5.22) -- (0.30,5.54);
+  \node[right, font=\sffamily\scriptsize, text=GRBlue] at (0.303,5.30) {\texttt{P70-Opt} ($N=73$)};
+\end{tikzpicture}
+\caption{Suite~2 Range-Doppler ambiguity PSLR phase boundary across $\nu N \in [0, 0.30]$. \texttt{P70-Opt} degrades transparently by $+3.45$\,dB ($N=33$) and $+4.16$\,dB ($N=73$) under Doppler while remaining far below random QPSK, simultaneous continuous ZC roots, and the degenerate control ($p=0.0002$).}
+\label{fig:doppler}
+\end{figure}
+
+\subsection{Suite 3: Asynchronous 5-User 6G/UWB Multipath Pilot Channel Estimation}
+
+Five simultaneous users transmit constant-modulus ($0.00$\,dB PAPR) pilots over $5$-tap exponential Rayleigh multipath channels with random asynchronous arrival offsets $\delta_k \in \{0..4\}$. Because the off-diagonal blocks of the asynchronous pilot Gram matrix $\mathbf{X}^*\mathbf{X}$ are literally the aperiodic correlations $R_{j,k}(\tau)$, minimizing $(M, C, E)$ directly improves Toeplitz conditioning and channel estimation MSE (Table~\ref{tab:pillar3}). At $N=33$ and $15$\,dB SNR, \texttt{P70-Opt} lowers LS MSE by $22.2\%$ vs.\ Quantized ZC ($0.01139$ vs.\ $0.01463$, $p=0.0002$) and by $20.0\%$ vs.\ Haar-random QPSK ($0.01423$, $p=0.0002$), while at $N=73$ it achieves the lowest Gram condition number ($6.75$ vs.\ $8.41$ ZC and $9.48$ random) and lowest matched-filter interference floor ($0.240$ vs.\ $0.286$ ZC). The degenerate coherent control is rank-deficient ($\kappa > 7.6 \times 10^{11}$, LS MSE $= 0.694$, $p = 0.0002$).
+
+\begin{table}[H]
+\centering
+\caption{Pillar~III strictly CPU-only ($0$\,B GPU, $C=500$ clusters, $n_{\text{boot}}=5{,}000$) physical benchmark summary at $N=33$ and $N=73$. Every waveform has exact $0.00$\,dB PAPR; all paired comparisons of \texttt{P70-Opt} against \texttt{Degenerate Ctrl} pass at $p = 0.0002 < 0.001$.}
+\label{tab:pillar3}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rlrrrrrr@{}}
+\toprule
+\jdheadrow
+$N$ & Waveform Family & PSLR (dB) & $P_d$ ($-14$\,dB) & $\nu N{=}0.30$ PSLR & Gram $\kappa$ & MF Interf. & LS MSE ($15$\,dB) \\
+\midrule
+$33$ & \textbf{\texttt{P70-Opt}} (ours) & \textbf{$-13.47$} & \textbf{$0.562$} & \textbf{$-10.02$} & $31.79$ & \textbf{$0.476$} & \textbf{$0.01139$} \\
+$33$ & Quantized ZC                     & $-9.30$           & $0.215$          & $-8.20$           & $52.31$ & $0.660$          & $0.01463$ \\
+$33$ & Golay-4+1 / Frank                & $-6.77$           & $0.024$          & ---               & $29.73$ & $0.528$          & $0.01160$ \\
+$33$ & Haar-Random QPSK                 & $-7.49$           & $0.063$          & $-7.19$           & $51.24$ & $0.699$          & $0.01423$ \\
+$33$ & Degenerate Coherent Ctrl         & $0.00$            & $0.223$          & $-1.33$           & $7.7{\times}10^{11}$ & $22.147$ & $0.69414$ \\
+\midrule
+$73$ & \textbf{\texttt{P70-Opt}} (ours) & \textbf{$-16.62$} & \textbf{$0.704$} & \textbf{$-12.46$} & \textbf{$6.75$} & \textbf{$0.240$} & \textbf{$0.00287$} \\
+$73$ & Quantized ZC                     & $-13.29$          & $0.537$          & $-8.95$           & $8.41$          & $0.286$          & $0.00300$ \\
+$73$ & Golay-4+1 / Frank                & $-6.89$           & $0.009$          & ---               & $15.34$         & $0.362$          & $0.00343$ \\
+$73$ & Haar-Random QPSK                 & $-11.14$          & $0.372$          & $-11.45$          & $9.48$          & $0.321$          & $0.00317$ \\
+$73$ & Degenerate Coherent Ctrl         & $0.00$            & $0.243$          & $-1.33$           & $1.8{\times}10^{12}$ & $23.007$ & $0.67849$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducibility, Negative Controls, and Release Governance}
+
+The standalone repository \texttt{probe-codebook-frontier} enforces single-command read-only verification via \texttt{scripts/verify\_all.py} (leaving \texttt{git status} clean):
+\begin{enumerate}
+  \item \textbf{Pure \texttt{Init}-Only Lean~4.36.0 Suite:} All $12$ production modules (\texttt{P70Core.lean}, \texttt{P70LevenshteinBounds.lean}, \texttt{Cert\_P70\_N9\_Optimal.lean}, and $9/9$ \texttt{Cert\_P70\_N*.lean}) compile with \texttt{-D warningAsError=true -D warn.sorry=true}, depend strictly on $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$, and pair with $6/6$ negative controls (\texttt{lean/neg/neg\_*.lean}) verified to reject with exit code $1$.
+  \item \textbf{Zero-Drift Exact-Integer Parity:} \texttt{cuda/p70\_smem\_sm89.cu} passes static wall checks ($0$ \texttt{\#include}, $0$ float tokens) and $10{,}000/10{,}000$ differential parity against pure-Python BigInt; every exported witness is row-0 canonicalized and re-verified on disk.
+  \item \textbf{Manual External Submission Gate:} All nine MinMax Arena submission bundles are staged in \path{artifacts/submissions/p70_dry_run_packets/} with \texttt{dry\_run\_only: true} and \texttt{external\_submission\_executed: false} pending human review.
+\end{enumerate}
+
+\section*{Acknowledgments, Licensing, and Non-Affiliation Statement}
+
+\textbf{Hybrid Licensing:} Source code is released under MIT (\texttt{LICENSE}), verified codebook witnesses and benchmark artifacts under CC0-1.0 (\texttt{LICENSE-DATA-CC0}), and this technical monograph under CC-BY-4.0 (\texttt{LICENSE-DOCS-CC-BY-4.0}).
+\textbf{AI Assistance Disclosure:} Code scaffolding, proof engineering, and experimental orchestration were assisted by Gemini~4 Neon~xHigh; every formal theorem is mechanically verified by the Lean~4.36.0 kernel, every numerical record is independently re-verified by pure-Python arbitrary-precision BigInt arithmetic, and all claims and artifacts are reviewed by Jordan~D.~Endres.
+\textbf{Non-Affiliation Disclaimer:} This work is independent research conducted by Jordan~D.~Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google~LLC, Google~DeepMind, or Alphabet~Inc. Any references to Gemini or Google products refer solely to third-party tools used or evaluated; all trademarks belong to their respective owners.
+
+\end{document}

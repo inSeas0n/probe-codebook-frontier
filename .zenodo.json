@@ -1,0 +1,40 @@
+{
+  "title": "Four-Phase MIMO Radar Probe Codebook Frontier (P70): Complementary-Set Parseval Theory, Init-Only Lean 4.36.0 Certificates, SMEM sm_89 CUDA Exact-Integer Engine, and Physical MIMO/Doppler/Pilot Benchmarks",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "publication_date": "2026-12-15",
+  "description": "Formally audited algebraic, computational, and physical-benchmark study of four-phase (QPSK, Z[i]) K=5 MIMO radar probe codebooks across all 9 live MinMax Arena P70 instances (N in {9, 13, 17, 21, 25, 29, 33, 37, 73}). Includes pure Init-only Lean 4.36.0 formal proofs of the exact Complementary-Set Parseval Energy Identity, odd-K/odd-N QPSK complementary-set non-existence, sharp parity energy floor, Gaussian-norm mod-4 and sum-of-two-squares peak obstructions, planar binary decomposition, 1,920x canonical symmetry invariance, exact rational Welch-Levenshtein peak lower bounds, N=9 optimality proof, 9/9 exact-integer record certificates, and 6 failing negative controls; a zero-header sm_89 CUDA SMEM int16 O(N)-delta Tabu + Parallel Tempering engine; and strictly CPU-only physical MIMO weak-target detection, Range-Doppler phase boundary, and asynchronous 5-user multipath 6G/UWB pilot benchmarks.",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "MIMO radar",
+    "probe codebook",
+    "QPSK sequences",
+    "aperiodic correlation",
+    "Golay complementary sets",
+    "Parseval identity",
+    "Levenshtein bound",
+    "Lean 4",
+    "formal verification",
+    "CUDA"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/probe-codebook-frontier",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Hybrid licensing: MIT for code, CC0-1.0 for datasets/witnesses/artifacts, CC-BY-4.0 for technical monograph. Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC or Google DeepMind."
+}

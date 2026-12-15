@@ -1,0 +1,36 @@
+{
+  "schema": "p70-n17-bb-feasibility-probe-v1",
+  "timestamp_utc": "2026-12-15T22:43:58.687151+00:00",
+  "gpu_bytes_used": 0,
+  "probes": {
+    "M_le_18": {
+      "n": 17,
+      "target_m": 18,
+      "auto_pool_size": 4096,
+      "edges": 9877,
+      "edge_density": 0.00117772,
+      "max_degree": 24,
+      "max_clique_in_pool": 3,
+      "best_clique_sequences": [
+        "02111210111022322",
+        "02133121330302210",
+        "02101212130200002"
+      ],
+      "elapsed_sec": 10.563
+    },
+    "M_le_17": {
+      "n": 17,
+      "target_m": 17,
+      "auto_pool_size": 4096,
+      "edges": 2811,
+      "edge_density": 0.00033518,
+      "max_degree": 9,
+      "max_clique_in_pool": 2,
+      "best_clique_sequences": [
+        "00013231220200232",
+        "03313021032230323"
+      ],
+      "elapsed_sec": 10.888
+    }
+  }
+}

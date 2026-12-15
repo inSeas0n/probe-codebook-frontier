@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this software, formal proofs, or MIMO radar probe codebook datasets, please cite this work."
+title: "Four-Phase MIMO Radar Probe Codebook Frontier (P70): Complementary-Set Parseval Theory, Init-Only Lean 4.36.0 Certificates, SMEM sm_89 CUDA Exact-Integer Engine, and Physical MIMO/Doppler/Pilot Benchmarks"
+version: 1.0.0
+date-released: "2026-12-15"
+type: software
+authors:
+  - family-names: Endres
+    given-names: Jordan D.
+    email: jdendres93@gmail.com
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+    website: "https://jordanendres.com"
+repository-code: "https://github.com/inSeas0n/probe-codebook-frontier"
+url: "https://jordanendres.com"
+license:
+  - MIT
+  - CC0-1.0
+  - CC-BY-4.0
+keywords:
+  - MIMO radar
+  - probe codebook
+  - QPSK sequences
+  - aperiodic correlation
+  - Golay complementary sets
+  - Parseval identity
+  - Levenshtein bound
+  - Lean 4
+  - formal verification
+  - CUDA
+abstract: >-
+  A formally audited algebraic, computational, and physical-benchmark study of four-phase
+  (QPSK, Z[i]) K=5 MIMO radar probe codebooks across all 9 live MinMax Arena Problem P70
+  instances (N in {9, 13, 17, 21, 25, 29, 33, 37, 73}). Establishes pure Init-only
+  Lean 4.36.0 proofs of the Complementary-Set Parseval Energy Identity, odd-K/odd-N
+  complementary-set non-existence, sharp parity energy floor E >= 10 N^2 + (N - 1)/2,
+  Gaussian-norm mod-4 and sum-of-two-squares obstructions, planar binary decomposition,
+  1,920x exact canonical symmetry invariance, weighted Welch-Levenshtein peak lower bounds,
+  exact N=9 optimality, 9/9 exact-integer record certificates, and 6 failing negative
+  controls; pairs them with a zero-header sm_89 CUDA SMEM int16 O(N)-delta Tabu and
+  Parallel Tempering engine and strictly CPU-only physical MIMO radar weak-target
+  detection, Range-Doppler phase boundary, and asynchronous multipath 6G/UWB pilot
+  benchmarks.

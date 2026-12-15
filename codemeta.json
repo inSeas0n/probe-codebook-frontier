@@ -1,0 +1,42 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "probe-codebook-frontier",
+  "version": "1.0.0",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "description": "Four-Phase MIMO Radar Probe Codebook Frontier (MinMax Arena P70, Z[i]): Complementary-Set Parseval theory, Init-only Lean 4.36.0 certificates, zero-header sm_89 CUDA exact-integer engine, and strictly CPU-only physical MIMO radar, Range-Doppler, and asynchronous multipath 6G/UWB pilot benchmarks.",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "codeRepository": "https://github.com/inSeas0n/probe-codebook-frontier",
+  "url": "https://jordanendres.com",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "programmingLanguage": [
+    "Python",
+    "Lean 4",
+    "CUDA"
+  ],
+  "keywords": [
+    "MIMO radar",
+    "probe codebook",
+    "QPSK sequences",
+    "aperiodic correlation",
+    "Golay complementary sets",
+    "Parseval identity",
+    "Levenshtein bound",
+    "Lean 4",
+    "CUDA"
+  ]
+}

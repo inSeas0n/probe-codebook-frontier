@@ -1,0 +1,41 @@
+[project]
+name = "probe-codebook-frontier"
+version = "1.0.0"
+description = "Four-Phase MIMO Radar Probe Codebook Frontier (MinMax Arena P70, Z[i]): Complementary-Set Parseval theory, Init-only Lean 4.36.0 certificates, zero-header sm_89 CUDA exact-integer engine, and CPU-only physical MIMO radar, Doppler, and 6G pilot benchmarks."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Jordan D. Endres", email = "jdendres93@gmail.com" },
+]
+dependencies = [
+    "numpy>=2.2",
+    "scipy>=1.15",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/p70_codebook"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.ty.environment]
+python-version = "3.14"

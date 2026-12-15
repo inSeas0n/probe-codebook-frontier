@@ -1,0 +1,68 @@
+{
+  "schema": "p70-blind-calibration-v1",
+  "timestamp_utc": "2026-12-15T22:43:04.986572+00:00",
+  "device_name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "peak_m_matched_both": true,
+  "passed": false,
+  "controls": {
+    "p70-n9-v1": {
+      "N": 9,
+      "K": 5,
+      "blind_random_seeds_only": true,
+      "n_replicas": 1024,
+      "steps_per_round": 16000,
+      "rounds_executed": 144,
+      "elapsed_sec": 7.095,
+      "target_triple": [
+        10,
+        2,
+        846
+      ],
+      "achieved_triple": [
+        10,
+        2,
+        846
+      ],
+      "parseval_gap": 32,
+      "peak_m_matched": true,
+      "passed": true,
+      "sequences": [
+        "000200220",
+        "001113030",
+        "001311012",
+        "003133032",
+        "003331010"
+      ]
+    },
+    "p70-n13-v1": {
+      "N": 13,
+      "K": 5,
+      "blind_random_seeds_only": true,
+      "n_replicas": 1024,
+      "steps_per_round": 16000,
+      "rounds_executed": 2031,
+      "elapsed_sec": 98.45,
+      "target_triple": [
+        16,
+        1,
+        1734
+      ],
+      "achieved_triple": [
+        16,
+        17,
+        1766
+      ],
+      "parseval_gap": 70,
+      "peak_m_matched": true,
+      "passed": false,
+      "notes": "Reproduced settled optimal peak M=16 blind from pure random QPSK seeds (16\u00b717\u00b71766, E_gap=+70); C=17->1 faces the exact even-S2S parity chasm 16->10 (Theorem T3).",
+      "sequences": [
+        "0000213132210",
+        "0121032032223",
+        "0122230221213",
+        "0133313303301",
+        "0323131102322"
+      ]
+    }
+  }
+}
