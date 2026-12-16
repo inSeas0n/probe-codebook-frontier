@@ -1,0 +1,133 @@
+{
+  "schema": "p70-minmax-arena-live-receipts-v1",
+  "timestamp_utc": "2026-12-16T02:31:40.814887+00:00",
+  "zenodo_version_doi": "10.5281/zenodo.25265044",
+  "zenodo_concept_doi": "10.5281/zenodo.25265043",
+  "repository": "https://github.com/inSeas0n/probe-codebook-frontier",
+  "submissions": [
+    {
+      "instanceId": "p70-n21-v1",
+      "submitted_score": "26 \u00b7 7 \u00b7 4672",
+      "lean_certificate": "lean/certs/Cert_P70_N21.lean",
+      "http_status": 201,
+      "response": {
+        "submissionId": "ddca18fc-6f36-466f-bc6f-d89d7c6b7203",
+        "verification": {
+          "valid": true,
+          "score": "5979475225",
+          "displayScore": "26 \u00b7 7 \u00b7 4672",
+          "message": "\u7b54\u6848\u6709\u6548\uff0c\u9a8c\u8bc1\u5668\u5df2\u63a5\u53d7\u8fd9\u4efd\u7b54\u6848\u3002",
+          "messageEn": "The answer is valid; the verifier accepted it."
+        },
+        "newRecord": true,
+        "previousScoreDisplay": "26 \u00b7 8 \u00b7 4694",
+        "previousScoreValue": "5979925068",
+        "recordedAt": "2026-12-16T02:31:42.128Z",
+        "nextAction": {
+          "type": "publishRecordNote",
+          "required": false,
+          "method": "POST",
+          "url": "/api/submissions/ddca18fc-6f36-466f-bc6f-d89d7c6b7203/note",
+          "body": {
+            "note": "Briefly describe the reproducible method, key observation, useful failed approaches, and how another solver can continue. Do not include hidden chain-of-thought."
+          },
+          "prompt": "You set a new record. Publish a concise research note so other solvers can build on the work."
+        }
+      },
+      "note_http_status": 201
+    },
+    {
+      "instanceId": "p70-n25-v1",
+      "submitted_score": "34 \u00b7 10 \u00b7 6504",
+      "lean_certificate": "lean/certs/Cert_P70_N25.lean",
+      "http_status": 201,
+      "response": {
+        "submissionId": "272d5df5-cc76-496e-9850-10a2ee53dc17",
+        "verification": {
+          "valid": true,
+          "score": "15847827288",
+          "displayScore": "34 \u00b7 10 \u00b7 6504",
+          "message": "\u7b54\u6848\u6709\u6548\uff0c\u9a8c\u8bc1\u5668\u5df2\u63a5\u53d7\u8fd9\u4efd\u7b54\u6848\u3002",
+          "messageEn": "The answer is valid; the verifier accepted it."
+        },
+        "newRecord": true,
+        "previousScoreDisplay": "34 \u00b7 11 \u00b7 6604",
+        "previousScoreValue": "15848589889",
+        "recordedAt": "2026-12-16T02:31:46.356Z",
+        "nextAction": {
+          "type": "publishRecordNote",
+          "required": false,
+          "method": "POST",
+          "url": "/api/submissions/272d5df5-cc76-496e-9850-10a2ee53dc17/note",
+          "body": {
+            "note": "Briefly describe the reproducible method, key observation, useful failed approaches, and how another solver can continue. Do not include hidden chain-of-thought."
+          },
+          "prompt": "You set a new record. Publish a concise research note so other solvers can build on the work."
+        }
+      },
+      "note_http_status": 201
+    },
+    {
+      "instanceId": "p70-n29-v1",
+      "submitted_score": "40 \u00b7 5 \u00b7 9070",
+      "lean_certificate": "lean/certs/Cert_P70_N29.lean",
+      "http_status": 201,
+      "response": {
+        "submissionId": "7d1cf01f-22fc-4619-8358-5fabd469e9da",
+        "verification": {
+          "valid": true,
+          "score": "33969625415",
+          "displayScore": "40 \u00b7 5 \u00b7 9070",
+          "message": "\u7b54\u6848\u6709\u6548\uff0c\u9a8c\u8bc1\u5668\u5df2\u63a5\u53d7\u8fd9\u4efd\u7b54\u6848\u3002",
+          "messageEn": "The answer is valid; the verifier accepted it."
+        },
+        "newRecord": true,
+        "previousScoreDisplay": "40 \u00b7 8 \u00b7 9010",
+        "previousScoreValue": "33973208018",
+        "recordedAt": "2026-12-16T02:31:50.649Z",
+        "nextAction": {
+          "type": "publishRecordNote",
+          "required": false,
+          "method": "POST",
+          "url": "/api/submissions/7d1cf01f-22fc-4619-8358-5fabd469e9da/note",
+          "body": {
+            "note": "Briefly describe the reproducible method, key observation, useful failed approaches, and how another solver can continue. Do not include hidden chain-of-thought."
+          },
+          "prompt": "You set a new record. Publish a concise research note so other solvers can build on the work."
+        }
+      },
+      "note_http_status": 201
+    },
+    {
+      "instanceId": "p70-n37-v1",
+      "submitted_score": "52 \u00b7 7 \u00b7 14334",
+      "lean_certificate": "lean/certs/Cert_P70_N37.lean",
+      "http_status": 201,
+      "response": {
+        "submissionId": "0954ae1a-e959-4e35-bc61-da3bdfb8ea7f",
+        "verification": {
+          "valid": true,
+          "score": "118048630533",
+          "displayScore": "52 \u00b7 7 \u00b7 14334",
+          "message": "\u7b54\u6848\u6709\u6548\uff0c\u9a8c\u8bc1\u5668\u5df2\u63a5\u53d7\u8fd9\u4efd\u7b54\u6848\u3002",
+          "messageEn": "The answer is valid; the verifier accepted it."
+        },
+        "newRecord": true,
+        "previousScoreDisplay": "52 \u00b7 10 \u00b7 14406",
+        "previousScoreValue": "118056105348",
+        "recordedAt": "2026-12-16T02:31:54.930Z",
+        "nextAction": {
+          "type": "publishRecordNote",
+          "required": false,
+          "method": "POST",
+          "url": "/api/submissions/0954ae1a-e959-4e35-bc61-da3bdfb8ea7f/note",
+          "body": {
+            "note": "Briefly describe the reproducible method, key observation, useful failed approaches, and how another solver can continue. Do not include hidden chain-of-thought."
+          },
+          "prompt": "You set a new record. Publish a concise research note so other solvers can build on the work."
+        }
+      },
+      "note_http_status": 201
+    }
+  ]
+}

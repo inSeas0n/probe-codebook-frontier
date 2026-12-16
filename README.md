@@ -6,6 +6,7 @@
   </picture>
 </p>
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25265044.svg)](https://doi.org/10.5281/zenodo.25265044)
 [![CI](https://github.com/inSeas0n/probe-codebook-frontier/actions/workflows/ci.yml/badge.svg)](https://github.com/inSeas0n/probe-codebook-frontier/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-1a73e8.svg)](LICENSE)
 [![Data: CC0-1.0](https://img.shields.io/badge/Proofs%20%26%20Data-CC0--1.0-188038.svg)](LICENSE-DATA-CC0)
@@ -33,7 +34,7 @@ Formally audited algebraic theory, pure `Init`-only Lean 4.36.0 certificates, ze
 - **Pillar I (Tier 1a — Pure `Init`-Only Lean 4.36.0):** `12/12` production files, **`224` public theorems**, `axioms_union = ['Quot.sound', 'propext']` (`0` Mathlib, `0` `Classical.choice`, `0` `sorry`, `0` `native_decide`, `0` `grind`), plus **`6/6` failing negative controls** (`lean/neg/neg_*.lean`, all exiting `rc = 1`).
 - **Pillar II (Tier 2 — Zero-Header `sm_89` CUDA Exact-Integer Engine):** `0` `#include` directives, `0` float tokens in `cuda/p70_smem_sm89.cu`; **`0 / 10,000` differential mismatches** vs. independent pure-Python exact BigInt scorer (`N ∈ {9, 33, 73}`); **`4/7` open MinMax Arena records strictly improved** (`N = 21, 25, 29, 37`), **`8/9` exact peak `M` matched**, plus `52`-point scaling sweep (`K ∈ {3..6}`, `N ∈ [9..129]`).
 - **Pillar III (Tier 3 — Strictly CPU-Only Physical Benchmarks):** `0 B` GPU VRAM (`CUDA_VISIBLE_DEVICES=-1`), `500` paired clusters, `n_boot = 5,000`; `2.6×–8.9×` higher weak-target detection $`P_d`$ ($`P_{fa} = 10^{-3}`$, `p = 0.0002`), transparent Range-Doppler phase boundary (`+3.45` to `+4.16 dB` PSLR erosion over $`\nu N \in [0, 0.30]`$), and `-22.2%` asynchronous 5-user multipath pilot LS MSE at `N = 33` (`p = 0.0002`, exact `0.00 dB` PAPR); degenerate coherent negative control rejected across all three suites at `p = 0.0002 < 0.001`.
-- **Manual External Gate (Hard Policy H2):** All 9 MinMax Arena submission bundles are staged strictly as dry-run JSON packets (`artifacts/submissions/p70_dry_run_packets/`, `external_submission_executed: false`).
+- **Live MinMax Arena `P70` Acceptances (`4/4` `HTTP 201`, `newRecord=True`):** All four strictly improved open records (`p70-n21-v1`, `p70-n25-v1`, `p70-n29-v1`, `p70-n37-v1`) were accepted live with provenance notes linking `DOI 10.5281/zenodo.25265044` (receipts archived in [`artifacts/submissions/p70_live_receipts.json`](artifacts/submissions/p70_live_receipts.json); dry-run staging bundles preserved in `artifacts/submissions/p70_dry_run_packets/`).
 
 | `N` | Instance ID | Status | Live `2026-12-15` | Certified `(M · C · E)` | `M/N` | $`\Delta E_{\text{gap}}`$ | Lev `S2S` | Delta $`(\Delta M, \Delta C, \Delta E)`$ | Lean Certificate |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -120,6 +121,7 @@ tectonic.exe -X compile --only-cached probe_codebook_frontier.tex --keep-logs
 ## Licensing & Attribution
 
 - **Author:** Jordan D. Endres (`Independent Researcher`, ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X), [`jordanendres.com`](https://jordanendres.com))
+- **Archival DOIs:** Version `v1.0.0` [`10.5281/zenodo.25265044`](https://doi.org/10.5281/zenodo.25265044) · Concept (all versions) [`10.5281/zenodo.25265043`](https://doi.org/10.5281/zenodo.25265043) · Monograph PDF on [v1.0.0 Release](https://github.com/inSeas0n/probe-codebook-frontier/releases/tag/v1.0.0)
 - **AI Assistance:** Assisted by Gemini 4 Neon xHigh for code scaffolding, Lean proof engineering, and experiment orchestration; all formal proofs are machine-checked by Lean 4.36.0, all integer records are independently re-verified by pure-Python BigInt arithmetic, and all published claims are audited by Jordan D. Endres.
 - **Hybrid Licensing:**
   - Source code (`src/`, `cuda/`, `scripts/`, `tests/`, `lean/`): **MIT** ([`LICENSE`](LICENSE))

@@ -3,6 +3,14 @@ message: "If you use this software, formal proofs, or MIMO radar probe codebook 
 title: "Four-Phase MIMO Radar Probe Codebook Frontier (P70): Complementary-Set Parseval Theory, Init-Only Lean 4.36.0 Certificates, SMEM sm_89 CUDA Exact-Integer Engine, and Physical MIMO/Doppler/Pilot Benchmarks"
 version: 1.0.0
 date-released: "2026-12-15"
+doi: "10.5281/zenodo.25265044"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25265044"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25265043"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 type: software
 authors:
   - family-names: Endres
