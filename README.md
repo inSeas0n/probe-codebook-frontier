@@ -1,6 +1,28 @@
-# Four-Phase MIMO Radar Probe Codebook Frontier (`P70`, $\mathbb{Z}[i]$)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
+    <img alt="Four-Phase MIMO Radar Probe Codebook Frontier (P70) Hero Banner" src="assets/hero-light.svg" width="100%" />
+  </picture>
+</p>
 
-Formally audited algebraic theory, pure `Init`-only Lean 4.36.0 certificates, zero-header `sm_89` CUDA exact-integer engine, and strictly CPU-only physical MIMO radar, Range-Doppler, and asynchronous 6G/UWB pilot benchmarks for **MinMax Arena Problem `P70` (`probe-codebook`)** across all nine benchmark lengths `N ∈ {9, 13, 17, 21, 25, 29, 33, 37, 73}` ($K = 5$ four-phase QPSK sequences minimizing exact lexicographic `(M, C, E)` across $25N - 15$ aperiodic sidelobe alignments).
+[![CI](https://github.com/inSeas0n/probe-codebook-frontier/actions/workflows/ci.yml/badge.svg)](https://github.com/inSeas0n/probe-codebook-frontier/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/Code-MIT-1a73e8.svg)](LICENSE)
+[![Data: CC0-1.0](https://img.shields.io/badge/Proofs%20%26%20Data-CC0--1.0-188038.svg)](LICENSE-DATA-CC0)
+[![Monograph: CC-BY-4.0](https://img.shields.io/badge/Monograph-CC--BY--4.0-7c3aed.svg)](LICENSE-DOCS-CC-BY-4.0)
+[![Showcase](https://img.shields.io/badge/Showcase-jordanendres.com-01ad57.svg)](https://jordanendres.com/records#probe-codebook)
+
+# Four-Phase MIMO Radar Probe Codebook Frontier (`P70`, $`\mathbb{Z}[i]`$)
+
+Formally audited algebraic theory, pure `Init`-only Lean 4.36.0 certificates, zero-header `sm_89` CUDA exact-integer engine, and strictly CPU-only physical MIMO radar, Range-Doppler, and asynchronous 6G/UWB pilot benchmarks for **MinMax Arena Problem `P70` (`probe-codebook`)** across all nine benchmark lengths `N ∈ {9, 13, 17, 21, 25, 29, 33, 37, 73}` ($`K = 5`$ four-phase QPSK sequences minimizing exact lexicographic `(M, C, E)` across $`25N - 15`$ aperiodic sidelobe alignments).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/frontier-chart-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/frontier-chart-light.svg" />
+    <img alt="Probe Codebook P70 Certified Frontier and Physical MIMO Benchmarks" src="assets/frontier-chart-light.svg" width="100%" />
+  </picture>
+</p>
 
 > **Affiliation Disclaimer:** This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners.
 
@@ -10,10 +32,10 @@ Formally audited algebraic theory, pure `Init`-only Lean 4.36.0 certificates, ze
 
 - **Pillar I (Tier 1a — Pure `Init`-Only Lean 4.36.0):** `12/12` production files, **`224` public theorems**, `axioms_union = ['Quot.sound', 'propext']` (`0` Mathlib, `0` `Classical.choice`, `0` `sorry`, `0` `native_decide`, `0` `grind`), plus **`6/6` failing negative controls** (`lean/neg/neg_*.lean`, all exiting `rc = 1`).
 - **Pillar II (Tier 2 — Zero-Header `sm_89` CUDA Exact-Integer Engine):** `0` `#include` directives, `0` float tokens in `cuda/p70_smem_sm89.cu`; **`0 / 10,000` differential mismatches** vs. independent pure-Python exact BigInt scorer (`N ∈ {9, 33, 73}`); **`4/7` open MinMax Arena records strictly improved** (`N = 21, 25, 29, 37`), **`8/9` exact peak `M` matched**, plus `52`-point scaling sweep (`K ∈ {3..6}`, `N ∈ [9..129]`).
-- **Pillar III (Tier 3 — Strictly CPU-Only Physical Benchmarks):** `0 B` GPU VRAM (`CUDA_VISIBLE_DEVICES=-1`), `500` paired clusters, `n_boot = 5,000`; `2.6×–8.9×` higher weak-target detection $P_d$ ($P_{fa} = 10^{-3}$, $p = 0.0002$), transparent Range-Doppler phase boundary (`+3.45` to `+4.16 dB` PSLR erosion over $\nu N \in [0, 0.30]$), and `-22.2%` asynchronous 5-user multipath pilot LS MSE at $N = 33$ ($p = 0.0002$, exact `0.00 dB` PAPR); degenerate coherent negative control rejected across all three suites at `p = 0.0002 < 0.001`.
+- **Pillar III (Tier 3 — Strictly CPU-Only Physical Benchmarks):** `0 B` GPU VRAM (`CUDA_VISIBLE_DEVICES=-1`), `500` paired clusters, `n_boot = 5,000`; `2.6×–8.9×` higher weak-target detection $`P_d`$ ($`P_{fa} = 10^{-3}`$, `p = 0.0002`), transparent Range-Doppler phase boundary (`+3.45` to `+4.16 dB` PSLR erosion over $`\nu N \in [0, 0.30]`$), and `-22.2%` asynchronous 5-user multipath pilot LS MSE at `N = 33` (`p = 0.0002`, exact `0.00 dB` PAPR); degenerate coherent negative control rejected across all three suites at `p = 0.0002 < 0.001`.
 - **Manual External Gate (Hard Policy H2):** All 9 MinMax Arena submission bundles are staged strictly as dry-run JSON packets (`artifacts/submissions/p70_dry_run_packets/`, `external_submission_executed: false`).
 
-| $N$ | Instance ID | Status | Live `2026-12-15` | Certified `(M · C · E)` | $M/N$ | $\Delta E_{\text{gap}}$ | Lev `S2S` | Delta $(\Delta M, \Delta C, \Delta E)$ | Lean Certificate |
+| `N` | Instance ID | Status | Live `2026-12-15` | Certified `(M · C · E)` | `M/N` | $`\Delta E_{\text{gap}}`$ | Lev `S2S` | Delta $`(\Delta M, \Delta C, \Delta E)`$ | Lean Certificate |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **9** | `p70-n9-v1` | Proven optimal (blind) | `10 · 2 · 846` | **`10 · 2 · 846`** | `1.111` | `+32` | `>= 5` | `(0, 0, 0)` | `Cert_P70_N9.lean` + `N9_Optimal` |
 | **13** | `p70-n13-v1` | Blind peak-`M` match | `16 · 1 · 1734` | `16 · 17 · 1766` | `1.231` | `+70` | `>= 8` | `(0, +16, +32)` | `Cert_P70_N13.lean` |
