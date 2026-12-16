@@ -1,0 +1,29 @@
+# probe-codebook-frontier (v1.0.0) — Machine Discovery Card (llms.txt)
+# Author: Jordan D. Endres (ORCID: https://orcid.org/0009-0007-1081-324X) | Hub: https://github.com/inSeas0n
+# Repo: https://github.com/inSeas0n/probe-codebook-frontier | Showcase: https://jordanendres.com/records#probe-codebook
+# Version DOI: https://doi.org/10.5281/zenodo.25265044 | Concept DOI: https://doi.org/10.5281/zenodo.25265043
+# Pillar: Pillar I (Discrete Geometry & Algebraic Frontiers) | Licenses: MIT, CC0-1.0, CC-BY-4.0
+# Epistemic Tiers: LEAN_KERNEL, EXACT_INTEGER, EMPIRICAL_BENCH
+# Affiliation Disclaimer: Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC or Google DeepMind.
+
+## Summary
+- Pitch: Four-phase Z[i] MIMO radar probe codebooks (P70): 224 Lean proofs & 4/7 live beats
+- Verified Headline: 4/7 live P70 beats · 224 Lean proofs
+- External Status: 224 Init-only Lean 4.36.0 thms (+6 neg) · 4/7 open MinMax Arena P70 records improved (N=21,25,29,37) · 0/10k sm_89 drift
+
+## Commands
+- Primary Verify: `CUDA_VISIBLE_DEVICES=-1 uv run --no-sync python scripts/verify_all.py`
+- Lean Kernel Check (leanprover/lean4:v4.36.0): `cd lean && lake build`
+
+## Key Paths
+- `scripts/verify_all.py`
+- `lean/P70Core.lean`
+- `cuda/p70_smem_sm89.cu`
+- `paper/probe_codebook_frontier.tex`
+- `SHA256SUMS.txt`
+- Preprint PDF (8 pp): https://jordanendres.com/papers/probe-codebook-frontier.pdf
+
+## Constellation Links
+- Fleet Router: https://raw.githubusercontent.com/inSeas0n/inSeas0n/main/llms.txt
+- Fleet Graph JSON: https://raw.githubusercontent.com/inSeas0n/inSeas0n/main/catalog.json
+- Related Repos: https://github.com/inSeas0n/deletion-labs-frontier, https://github.com/inSeas0n/complex-projective-frontier, https://github.com/inSeas0n/erasure-frames-frontier
