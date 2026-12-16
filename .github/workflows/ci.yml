@@ -28,4 +28,4 @@ jobs:
           OMP_NUM_THREADS: "1"
           OPENBLAS_NUM_THREADS: "1"
           MKL_NUM_THREADS: "1"
-        run: uv run --no-sync python scripts/verify_all.py --skip-pdf
+        run: uv run --no-sync python scripts/verify_all.py
