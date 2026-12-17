@@ -1,0 +1,338 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Four-Phase MIMO Radar Probe Codebook Frontier (P70): Complementary-Set Parseval Theory, Init-Only Lean 4.36.0 Certificates, SMEM sm_89 CUDA Exact-Integer Engine, and Physical MIMO/Doppler/Pilot Benchmarks"
+  description: >-
+    Pure Init-only Lean 4 (v4.36.0, 0 Mathlib) formalization proving Theorems T1-T4
+    (Complementary-Set Parseval Energy Identity, odd-K/odd-N QPSK complementary-set non-existence,
+    sharp parity energy floor E >= 10 N^2 + (N - 1)/2, mod-4 even energy, Gaussian-norm lag parity
+    and sum-of-two-squares peak obstructions, 45-degree planar binary decomposition, 1,920x
+    canonical symmetry invariance, and O(log N) balanced kernel score evaluator soundness), weighted
+    Welch-Levenshtein peak lower bounds with all 9 exact S2S lifts (N in {9, 13, 17, 21, 25, 29,
+    33, 37, 73}), exact N=9 optimality (M*(5, 9) = 10) via K_5 clique reduction and 3-coloring
+    exclusion of all 5 surviving 3-cores, and all 9/9 exact-integer frontier record certificates
+    (including 4 strictly beaten open live MinMax Arena P70 records at N in {21, 25, 29, 37}).
+    Restated and axiom-pinned in lean/Challenge.lean (59 #guard_msgs-pinned theorems strictly
+    <= {propext, Quot.sound}, 0 Classical.choice, 0 sorryAx, 0 native_decide), independently
+    replayed across 5 kernels (Lean 4.36.0, leanchecker-paranoid, nanoda_bin, con-leche, con-ron)
+    and paired with 6 failing negative controls (lean/neg/).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.IT"
+    - "math.CO"
+    - "math.NT"
+    - "cs.LO"
+  msc2020:
+    - "94A55"
+    - "11B83"
+    - "05B10"
+    - "68V15"
+
+sources:
+  - title: "Four-Phase MIMO Radar Probe Codebook Frontier (P70): Complementary-Set Parseval Theory, Init-Only Lean 4.36.0 Certificates, SMEM sm_89 CUDA Exact-Integer Engine, and Physical MIMO/Doppler/Pilot Benchmarks"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25265044"
+    type: "article"
+    location: "Sections 2-5 (Theorems T1-T4, Weighted Welch-Levenshtein Peak Lower Bounds, Exact N=9 Optimality, and 9/9 Certified P70 Frontier Records)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Version 1.0.0; Concept DOI: https://doi.org/10.5281/zenodo.25265043; Author ORCID: https://orcid.org/0009-0007-1081-324X; manuscript source at paper/probe_codebook_frontier.tex."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json verification convention (arXiv:2611.21749);
+      mathematically independent MIMO radar QPSK probe codebook (P70) development using Pure-Init
+      Lean 4.36.0 with zero Mathlib and zero Classical.choice.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.36.0 Lake build, #guard_msgs constructive axiom pinning, 6/6 negative controls, and agy-verify 5-kernel replay"
+      cost:
+        hardware: "CPU-only Lean 4.36.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, and verification gates were directed and reviewed by
+    Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon xHigh; all
+    Lean 4.36.0 theorems, negative controls, and independent external kernel replays
+    (leanchecker-paranoid, nanoda_bin, con-leche, con-ron) were independently machine-checked.
+    Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or
+    officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature
+    Portfolio.
+
+status:
+  scope: >-
+    Covers 14 positive Pure-Init Lean 4.36.0 files (12 proof and certificate modules containing
+    271 total / 224 public positive theorems, 0 sorry, 0 Mathlib, plus ProbeCodebookUmbrella.lean
+    and Challenge.lean) and 6 failing negative controls (lean/neg/). The minimal-import
+    lean/Challenge.lean checks 17 definitional unfoldings (rfl/Iff.rfl), restates 60 headline
+    claims across T1-T4, all 9 Welch-Levenshtein S2S peak bounds, exact N=9 optimality & 5
+    surviving 3-cores, and all 9/9 frontier record certificates (including all 4 strict live-record
+    beats), and #guard_msgs-pins 59 theorems strictly <= {propext, Quot.sound} (0 Classical.choice)
+    for combined 5-kernel replay; CertN73.cb_exact_score is restated and checked by
+    lean-kernel-challenge, scripts/audit_lean_suite.py ([propext, Quot.sound]), and standalone
+    external kernel replay.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "cd lean && lake build && agy-verify publish-audit --repo probe-codebook-frontier --paranoid --palomar-ready --check-ux --pretty"
+  main_results:
+    - declaration: "P70.parseval_gcs_energy_identity"
+      file: "lean/P70Core.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.odd_qpsk_no_gcs"
+      file: "lean/P70Core.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.odd_qpsk_energy_floor"
+      file: "lean/P70Core.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.k5_mod4_even_energy"
+      file: "lean/P70Core.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.odd_overlap_normSq_mod4"
+      file: "lean/P70Core.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.s2s_forbidden_values"
+      file: "lean/P70Core.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.planar_binary_decomposition_re"
+      file: "lean/P70Core.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.rowPhaseShift_preserves_score"
+      file: "lean/P70Core.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.linearChirp_preserves_score"
+      file: "lean/P70Core.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.permCodebook_preserves_score"
+      file: "lean/P70Core.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.fastScore5_eq"
+      file: "lean/P70Core.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.welch_levenshtein_peak_bound"
+      file: "lean/P70LevenshteinBounds.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.peakM_ge_of_levCert"
+      file: "lean/P70LevenshteinBounds.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.p70_lev_s2s_N73"
+      file: "lean/P70LevenshteinBounds.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.CertN9Optimal.n9_m9_implies_distinct_k5"
+      file: "lean/certs/Cert_P70_N9_Optimal.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.CertN9Optimal.no_k4_of_verifyCoreTree"
+      file: "lean/certs/Cert_P70_N9_Optimal.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.CertN9Optimal.core0_no_k4"
+      file: "lean/certs/Cert_P70_N9_Optimal.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.CertN9Optimal.n9Opt_exact_score"
+      file: "lean/certs/Cert_P70_N9_Optimal.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.CertN21.cb_strictly_beats_live_2026_12_15"
+      file: "lean/certs/Cert_P70_N21.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.CertN25.cb_strictly_beats_live_2026_12_15"
+      file: "lean/certs/Cert_P70_N25.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.CertN29.cb_strictly_beats_live_2026_12_15"
+      file: "lean/certs/Cert_P70_N29.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.CertN37.cb_strictly_beats_live_2026_12_15"
+      file: "lean/certs/Cert_P70_N37.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "P70.CertN73.cb_exact_score"
+      file: "lean/certs/Cert_P70_N73.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All algebraic theorems (T1-T4), weighted Welch-Levenshtein peak lower bounds with all 9 S2S
+    lifts, N=9 K_5 clique reduction / 3-core peeling / 3-coloring exclusion of all 5 surviving
+    3-cores, and all 9/9 exact-integer frontier record witnesses are 100% Pure-Init constructive
+    in Lean 4.36.0 (0 Mathlib, 0 Classical.choice). For N=9 exact optimality, the upstream
+    canonical enumeration of all 65,536 row-0-normalized length-9 QPSK sequences into the 5
+    surviving 3-cores is audited by independent deterministic Python/C verification scripts while
+    Lean directly certifies the K_5 reduction, 3-core soundness, 3-coloring exclusion of every
+    surviving 3-core, and the optimal (10, 2, 846) witness. In lean/Challenge.lean,
+    P70.CertN73.cb_exact_score is restated and checked by lean-kernel-challenge and
+    scripts/audit_lean_suite.py ([propext, Quot.sound]) and passes standalone external kernel
+    replay, while P70.CertN73.cb_row0Normalized stands in for the combined 59-theorem 4-kernel
+    NDJSON batch to keep leanchecker-paranoid well under the 90s per-kernel timeout. Empirical
+    sm_89 CUDA search runs and CPU-only physical MIMO/Doppler/pilot benchmarks are SHA-256 pinned
+    and not claimed as Lean theorems.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Pure-Init Lean 4.36.0 Lake build (34 jobs, 0 warnings, 0 sorry),
+    strict Challenge.lean #guard_msgs constructive axiom pinning (59/59 theorems <= {propext,
+    Quot.sound}, 0 Classical.choice), T2-HN1 isolated temp-file axiom-pollution rejection test
+    (injected sorryAx and Classical.choice both rejected), 6/6 failing negative controls
+    (lean/neg/), full CPU verification suite scripts/verify_all.py (0 B GPU), and agy-verify
+    publish-audit --paranoid --palomar-ready --check-ux passing all 5 kernels
+    (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron).
+
+alignment:
+  namespace: "P70"
+  statements:
+    - source: "Paper Theorem T1 (Exact Complementary-Set Parseval Energy Identity)"
+      lean: "P70.{parseval_gcs_energy_identity_two,parseval_gcs_energy_identity}"
+      file: "lean/P70Core.lean"
+      status: "Proved"
+    - source: "Paper Theorem T2 (Odd-K/Odd-N QPSK GCS Non-Existence, Sharp Parity Floor & Mod-4 Even Energy)"
+      lean: "P70.{odd_qpsk_no_gcs,odd_qpsk_energy_floor,k5_odd_energy_floor,k5_mod4_even_energy}"
+      file: "lean/P70Core.lean"
+      status: "Proved"
+    - source: "Paper Theorem T3 (Gaussian-Norm Lag Parity, Zero-Lag Non-Orthogonality & S2S Peak Obstructions)"
+      lean: "P70.{corrPos_lag_parity,odd_overlap_normSq_mod4,zero_lag_cross_nonorthogonal,even_overlap_normSq_mod4,no_s2s_mod4_eq3,s2s_forbidden_values}"
+      file: "lean/P70Core.lean"
+      status: "Proved"
+    - source: "Paper Theorem T4 (Planar Binary Lift, 1,920x Canonical Symmetry Invariance & O(log N) Kernel Evaluator)"
+      lean: "P70.{planar_binary_decomposition_re,planar_binary_decomposition_im,rowPhaseShift_preserves_score,linearChirp_preserves_score,conjCodebook_preserves_score,revCodebook_preserves_score,permCodebook_preserves_score,fastScore5_eq,listSumInt_allEventNormSqs_eq_totalE}"
+      file: "lean/P70Core.lean"
+      status: "Proved"
+    - source: "Weighted Welch-Levenshtein Peak Lower Bounds & All 9 S2S Lifts (N in {9,13,17,21,25,29,33,37,73})"
+      lean: "P70.{peakM_is_s2s,welch_levenshtein_peak_bound,peakM_ge_of_levCert,p70_lev_s2s_N9,p70_lev_s2s_N13,p70_lev_s2s_N17,p70_lev_s2s_N21,p70_lev_s2s_N25,p70_lev_s2s_N29,p70_lev_s2s_N33,p70_lev_s2s_N37,p70_lev_s2s_N73}"
+      file: "lean/P70LevenshteinBounds.lean"
+      status: "Proved"
+    - source: "Exact N=9 Optimality (M*(5, 9) = 10), K_5 Reduction & 5 Surviving 3-Core Clique Exclusions"
+      lean: "P70.CertN9Optimal.{n9_m9_implies_distinct_k5,no_k4_of_3coloring,k4_vertex_has_3_neighbors,no_k4_of_verifyCoreTree,core0_no_k4,core1_no_k4,core2_no_k4,core3_no_k4,core4_no_k4,n9Opt_row0Normalized,n9Opt_exact_score,n9Opt_parseval_gap}"
+      file: "lean/certs/Cert_P70_N9_Optimal.lean"
+      status: "Proved"
+    - source: "Certified N=9 Record Witness (10, 2, 846) Matching Live MinMax Arena P70"
+      lean: "P70.CertN9.{cb_exact_score,cb_matches_live_2026_12_15}"
+      file: "lean/certs/Cert_P70_N9.lean"
+      status: "Proved"
+    - source: "Certified N=21 Strict Improvement (26, 7, 4672) < (26, 8, 4694)"
+      lean: "P70.CertN21.{cb_exact_score,cb_strictly_beats_live_2026_12_15}"
+      file: "lean/certs/Cert_P70_N21.lean"
+      status: "Proved"
+    - source: "Certified N=25 Strict Improvement (34, 10, 6504) < (34, 11, 6604)"
+      lean: "P70.CertN25.{cb_exact_score,cb_strictly_beats_live_2026_12_15}"
+      file: "lean/certs/Cert_P70_N25.lean"
+      status: "Proved"
+    - source: "Certified N=29 Strict Improvement (40, 5, 9070) < (40, 8, 9010)"
+      lean: "P70.CertN29.{cb_exact_score,cb_strictly_beats_live_2026_12_15}"
+      file: "lean/certs/Cert_P70_N29.lean"
+      status: "Proved"
+    - source: "Certified N=37 Strict Improvement (52, 7, 14334) < (52, 10, 14406)"
+      lean: "P70.CertN37.{cb_exact_score,cb_strictly_beats_live_2026_12_15}"
+      file: "lean/certs/Cert_P70_N37.lean"
+      status: "Proved"
+    - source: "Certified N=73 Frontier Record Witness (116, 2, 56644)"
+      lean: "P70.CertN73.{cb_row0Normalized,cb_exact_score}"
+      file: "lean/certs/Cert_P70_N73.lean"
+      status: "Proved"

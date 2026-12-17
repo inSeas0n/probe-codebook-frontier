@@ -1,6 +1,6 @@
 name = "p70_codebook"
 version = "1.0.0"
-defaultTargets = ["P70Core", "P70LevenshteinBounds", "certs"]
+defaultTargets = ["P70Core", "P70LevenshteinBounds", "certs", "ProbeCodebookUmbrella", "Challenge"]
 
 [[lean_lib]]
 name = "P70Core"
@@ -11,3 +11,9 @@ name = "P70LevenshteinBounds"
 [[lean_lib]]
 name = "certs"
 globs = ["certs.+"]
+
+[[lean_lib]]
+name = "ProbeCodebookUmbrella"
+
+[[lean_lib]]
+name = "Challenge"
